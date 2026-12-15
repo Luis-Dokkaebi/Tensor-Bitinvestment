@@ -9,6 +9,11 @@
  * Fuente canónica: Luis-Dokkaebi/Pay-Mex-deep-supplier · n4/orquestacion-n4.js
  * Copiar este archivo tal cual a public/n4/ de cada sitio; no editar las copias.
  * Todos los datos son simulados con fines demostrativos.
+ *
+ * Página de inicio: portada, 13 enlaces con el mismo formato (hipótesis y tesis propias de cada sitio)
+ * y, al lado de la orquestación, un panel para VC / hedge funds en orden estricto:
+ * Fase 1 ejecución y despliegue multi-agente → Fase 2 desglose paso a paso → Fase 3 hipótesis y tesis.
+ * Es un solo archivo a propósito (se copia tal cual a cada sitio, sin build), por eso pasa de 800 líneas.
  */
 (() => {
   "use strict";
@@ -16,6 +21,109 @@
 
   const SOLUCIONES = ["Deep Supplier", "Tendencias", "Open Bank", "Quantum HFT", "Investment", "Bitinvestment",
     "Tensor", "Alfa", "Gamma", "Omega", "Safe", "App", "Triple"];
+
+  /* ---------- Enlaces de la página de inicio: un formato, la tesis propia de cada sitio ----------
+   * [solución, flujo, orquestador foco, enlaces [texto, url], hipótesis, tesis, métrica a validar]
+   * Hipótesis y tesis resumen lo que ya dice cada sitio; son supuestos por validar, no resultados. */
+  const ENLACES = [
+    ["Deep Supplier", "proveedor China ↔ comprador MX", "AG-05", [["pay-mex-swarm", "https://pay-mex-swarm.vercel.app"]],
+      "El importador PyME pierde margen al elegir proveedor sin datos. Un match semántico verificado reduce disputas, devoluciones y renegociaciones.",
+      "Quien controla el match proveedor ↔ comprador controla el flujo de órdenes. Pay Mex cobra por orden y además monetiza el pago y el tipo de cambio de cada match.",
+      "Órdenes sin disputa y tasa de recompra por comprador"],
+    ["Tendencias", "influencers → demanda → SKU", "AG-09", [["pay-mex-tendencias", "https://pay-mex-tendencias.vercel.app"]],
+      "La señal de influencers anticipa la demanda semanas antes que las ventas. Comprar el SKU correcto antes del pico sube la rotación del inventario.",
+      "Dato propio de tendencia más compra ejecutada es una ventaja que crece con cada corrida. Se vende como suscripción y alimenta las órdenes del match.",
+      "Precisión de la señal DE MODA contra ventas reales a 30 días"],
+    ["Open Bank", "13 startups modulares sobre la banca digital", "AG-01", [["pay-mex-open-bank", "https://pay-mex-open-bank.vercel.app"]],
+      "Un banco digital puede activar 13 capacidades de inteligencia sin cambiar su núcleo si las conecta como agentes sobre una arquitectura compartida.",
+      "Modelo B2B2C: un piloto con un banco escala a toda su base de clientes con costo marginal bajo, porque los agentes se reutilizan.",
+      "Piloto aprobado y adopción por cliente del banco"],
+    ["Quantum HFT", "KIILONOVA × PAY MEX · ejecución cuantitativa", "AG-15", [["quantum-hft-pay-mex", "https://quantum-hft-pay-mex.vercel.app"]],
+      "Un motor de ejecución de baja latencia (C++ / Rust) mejora la calidad de ejecución cambiaria frente a una mesa manual.",
+      "El motor cuantitativo se reutiliza en cada operación FX del enjambre. Genera ingreso por spread y por licencia del motor.",
+      "Costo de ejecución en puntos base frente a referencia manual"],
+    ["Investment", "sistema operativo financiero semántico", "AG-01", [["pay-mex-investment", "https://pay-mex-investment.vercel.app"]],
+      "Un sistema operativo financiero semántico puede orquestar el ciclo completo de una PyME importadora con autonomía gobernada por niveles.",
+      "Varias líneas de ingreso por cliente (pago, FX, cobertura, software) suben el ingreso por cuenta y la retención. Se valida en el plan de 90 días.",
+      "Ingreso por cuenta y retención de la cohorte del plan de 90 días"],
+    ["Bitinvestment", "PAY MEX + KIILONOVA + BITINVESTMENT · fondo", "AG-15", [["pay-mex-bitinvestment", "https://pay-mex-bitinvestment.vercel.app"]],
+      "El flujo de pagos México–China genera una exposición cambiaria predecible que un fondo puede cubrir y gestionar con Monte Carlo.",
+      "Alianza con un fondo: Pay Mex aporta flujo y datos, el fondo aporta balance. Ambos comparten la economía del spread y de la gestión.",
+      "Flujo mensual MXN/CNY comprometido y error del Monte Carlo fuera de muestra"],
+    ["Tensor", "Tensor Intelligence · factores latentes", "AG-15", [["tensor-bitinvestment", "https://tensor-bitinvestment.vercel.app"]],
+      "Los factores latentes (CP / Tucker) y los regímenes explican el riesgo de criptoactivos mejor que indicadores sueltos.",
+      "La investigación cuantitativa es reutilizable: alimenta el motor de riesgo del enjambre y se licencia a mesas e inversionistas.",
+      "Poder explicativo fuera de muestra con validación estricta"],
+    ["Alfa", "13 motores cuantitativos · custodia cero", "AG-15", [["paymexalfa", "https://paymexalfa.vercel.app"]],
+      "Una mesa institucional adopta motores de microsegundos si un piloto demuestra mejora en puntos base sin tocar la custodia.",
+      "Land & expand: piloto, licencia y luego adquisición. Cada motor es un activo que se vende por separado.",
+      "Mejora de PnL en puntos base durante el piloto"],
+    ["Gamma", "13 comerciantes reales China → México", "AG-05", [["paymexgamma", "https://paymexgamma.vercel.app"]],
+      "Los 13 comerciantes que ya importan de China son la cohorte inicial que valida retención y frecuencia de órdenes.",
+      "Trade → Safe → Bank → Solution: cada capa sube el ingreso por cliente. El ARR depende de clientes × frecuencia × ingreso por orden.",
+      "Retención y frecuencia de órdenes de la cohorte de 13"],
+    ["Omega", "riesgo cambiario por factura", "AG-15", [["paymexomega", "https://paymexomega.vercel.app"]],
+      "Para una factura México–China a 60 días, la cobertura óptima (forward, opción o collar) reduce el CVaR del importador.",
+      "La cobertura se vende como servicio por factura. Pay Mex cobra por proteger y conserva el dato de riesgo de cada operación.",
+      "Reducción de CVaR por factura frente a no cubrir"],
+    ["Safe", "seguro de tipo de cambio y mercancía", "AG-15", [["paymex-safe", "https://paymex-safe.vercel.app"]],
+      "El importador paga por certeza: un tipo de cambio fijo y la mercancía asegurada eliminan su pérdida extrema.",
+      "Prima recurrente por expediente con laboratorio actuarial propio. El seguro FX y el de mercancía son productos separados.",
+      "Prima cobrada contra pérdida pagada por expediente"],
+    ["App", "banco digital y crédito para importar", "AG-09", [["appaymex", "https://appaymex.vercel.app"]],
+      "El comerciante necesita crédito para importar a tiempo para la temporada. La app que da crédito, pago y FX gana la relación.",
+      "La app es el canal de distribución: cada cliente usa crédito, pago y seguro FX en un solo lugar.",
+      "Uso de crédito y pago por cliente activo"],
+    ["Triple", "seguro FX · tesorería · agentes recursivos", "AG-01", [["fx-shield", "https://paymex-fx-shield.vercel.app"],
+      ["risk-treasury", "https://paymex-risk-treasury.vercel.app"], ["dynamic", "https://paymex-dynamic.vercel.app"]],
+      "Tres productos separados (seguro FX, tesorería y agentes recursivos) prueban cada propuesta de valor por su cuenta.",
+      "Los componentes compartidos bajan el costo de cada producto nuevo. Se venden juntos o por separado.",
+      "Conversión de cada uno de los tres enlaces por separado"],
+  ];
+  // Coincidencia más larga: "Pay Mex Bitinvestment" es Bitinvestment, no Investment.
+  const enlaceDe = (sitio) => {
+    const key = String(sitio).toLowerCase();
+    return ENLACES.filter((e) => key.includes(e[0].toLowerCase())).sort((a, b) => b[0].length - a[0].length)[0] || null;
+  };
+
+  /* ---------- Panel para Venture Capital y hedge funds ---------- */
+  // Fase 1: jerarquía real del grafo. [nivel, id, rol, ids del sub-despliegue]
+  const DESPLIEGUE = [
+    ["N0", "AG-33", "Orquestador semántico recursivo N4", ["AG-33"]],
+    ["N1", "AG-01", "Gobernanza N4: memoria, plan, evaluación, políticas", ["AG-01", "AG-02", "AG-03", "AG-04"]],
+    ["N1", "AG-05", "Orquestador de match proveedor ↔ comprador", ["AG-05", "AG-06", "AG-07", "AG-08"]],
+    ["N1", "AG-09", "Orquestador de tendencias (red neuronal)", ["AG-09", "AG-10", "AG-11", "AG-12", "AG-13", "AG-14", "IA1", "IA1.1"]],
+    ["N1", "AG-15", "Orquestador FX MXN/CNY y cobertura", ["AG-15", "AG-16", "AG-17", "AG-18", "AG-19", "AG-20", "IA3", "IA3.1"]],
+    ["N2", "AG-21–32", "12 centinelas vigilando en paralelo", ["AG-21", "AG-22", "AG-23", "AG-24", "AG-25", "AG-26", "AG-27", "AG-28", "AG-29", "AG-30", "AG-31", "AG-32"]],
+    ["N3", "IA2", "Decisión de compra y orden al proveedor", ["IA2", "IA2.1"]],
+  ];
+  // Fase 2: qué hizo Pay Mex en cada fase, en el orden en que lo ejecuta el guion.
+  const PASOS = [
+    "Confirma el match, AG-33 despierta a los orquestadores y AG-05 verifica y califica al proveedor.",
+    "AG-09 lee influencers y la red 4·5·1 calcula la probabilidad de moda; IA1 emite la señal.",
+    "Pronostica demanda a 30 días, elige el SKU y estima el pico de la moda.",
+    "AG-15 lee el spot MXN/CNY, el régimen de volatilidad (Markov) y soporte / resistencia.",
+    "Emite la señal de velas y fija la cobertura; Pay Mex asume el riesgo y los centinelas validan límites.",
+    "IA2 decide la compra, AG-08 negocia precio y MOQ, se emite la orden y se reserva la logística.",
+    "IA3 ejecuta el cambio spot, se liquida por SPEI y AG-31 concilia orden, divisas y pago.",
+    "AG-03 evalúa el resultado, AG-29 recalibra el modelo y AG-02 reinicia con lo aprendido.",
+  ];
+  // Fase 3: por qué la arquitectura genera retorno. [motor de ingreso, mecanismo, palanca de escala]
+  const MOTORES = [
+    ["Comisión por orden", "Cada match verificado termina en una orden pagada a través de Pay Mex.", "Los agentes atienden más órdenes sin sumar personal."],
+    ["Spread FX con riesgo asumido", "El cliente recibe tipo de cambio fijo; el motor cubre una parte y Pay Mex conserva el spread.", "El mismo motor sirve a todas las órdenes de todos los sitios."],
+    ["Suscripción de datos y software", "Tendencias, match y riesgo se venden como servicio a importadores, bancos y fondos.", "Costo marginal cercano a cero por cliente adicional."],
+    ["Autoevolución", "Cada corrida recalibra pesos y políticas; baja el costo por decisión.", "El margen mejora con el volumen, no con la plantilla."],
+  ];
+  // Para el hedge fund: cada riesgo tiene un centinela en el grafo.
+  const RIESGOS = [
+    ["Exposición cambiaria", "AG-21 límite de exposición · AG-20 cobertura"],
+    ["Pérdida extrema", "AG-22 drawdown máximo"],
+    ["Liquidez y contraparte", "AG-23 liquidez · AG-24 contraparte"],
+    ["Fraude y sanciones", "AG-25 listas · AG-26 fraude"],
+    ["Modelo que se degrada", "AG-27 calidad de datos · AG-29 deriva del modelo"],
+    ["Error operativo", "AG-31 conciliación · AG-32 auditoría"],
+  ];
 
   const GROUPS = {
     gob: { label: "Gobernanza N4", range: "01–04 · 33", color: "#a78bfa" },
@@ -259,7 +367,7 @@
   const CSS = `
 :host{all:initial;display:block;--bg:#0c0b12;--panel:#14131c;--line:#2a2838;--tx:#e8e6f0;--mut:#9a97ab;--acc:#a78bfa;
 font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:var(--bg)}
-*{box-sizing:border-box}button{font:inherit;color:inherit;cursor:pointer}
+*{box-sizing:border-box}[hidden]{display:none!important}button{font:inherit;color:inherit;cursor:pointer}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
 padding:48px 20px;background:radial-gradient(60% 50% at 50% 40%,#2b1f55 0%,var(--bg) 70%)}
@@ -320,7 +428,48 @@ border-radius:8px;padding:6px 12px;font-size:13px;white-space:nowrap;max-width:9
 canvas{display:block;width:100%;height:260px}
 .fxrow{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;margin-top:8px}.fxrow b{font-size:15px}
 .up{color:#34d399}.dn{color:#f87171}.note{font-size:11px;color:var(--mut);margin:10px 0 0;line-height:1.4}
-@media (max-width:1180px){.grid,.below{grid-template-columns:1fr}.log{height:300px}.phases{grid-template-columns:repeat(4,1fr)}}`;
+@media (max-width:1180px){.grid,.below{grid-template-columns:1fr}.log{height:300px}.phases{grid-template-columns:repeat(4,1fr)}}
+.links{padding:28px 16px 8px;max-width:1680px;margin:0 auto}
+.links>h2{margin:0;font-size:22px}.links>p{margin:4px 0 16px;color:var(--mut);font-size:13px;max-width:900px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.lk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.lk.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.lkh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.lkh b{font-size:15px}.lkh p{margin:2px 0 0;color:var(--mut);font-size:12px}
+.badge{font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mut);white-space:nowrap}
+.lk.on .badge{border-color:var(--acc);color:#fff;background:#a78bfa33}
+.lks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.lks span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 2px;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.lks b{display:block;font-size:14px;color:var(--tx);letter-spacing:0}
+.lk h4{margin:2px 0 0;font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.lk p.t{margin:0;font-size:12.5px;line-height:1.45}
+.lka{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.lka a{color:#120c24;background:var(--acc);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;text-decoration:none}
+.lka a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.swarm{max-width:2400px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+@media (min-width:1700px){.cols{grid-template-columns:minmax(0,1fr) minmax(460px,30%)}
+.vc{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.vc h3{color:#fff;font-size:12px}.vc h3 .mono{color:var(--acc);margin-right:6px}
+.vch{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}
+.vch b{font-size:17px}.vch span{font-size:11px;color:var(--mut)}
+.ph{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.ph>p{margin:0 0 8px;font-size:12px;color:var(--mut);line-height:1.4}
+.vt{width:100%;border-collapse:collapse;font-size:12px}
+.vt th{text-align:left;font-weight:600;color:var(--mut);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-bottom:1px solid var(--line)}
+.vt td{padding:5px 6px;border-bottom:1px solid #ffffff08;vertical-align:top;line-height:1.35}
+.vt tr.f td{background:#a78bfa14}.vt tr.cur td{background:#86efac12}
+.vt .mono{white-space:nowrap}.ok{color:#86efac}.run{color:#fbbf24}.wait{color:var(--mut)}
+.meter{display:inline-block;width:46px;height:6px;border-radius:3px;background:#ffffff14;vertical-align:middle;margin-right:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc)}
+.lock{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:var(--mut)}
+.ht{display:grid;gap:8px;margin-bottom:10px}.ht div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+.vc .ph h4{margin:10px 0 6px;font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
+.vc .ht h4{margin:0 0 4px;font-size:10px;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}.ht p{margin:0;font-size:12.5px;line-height:1.45}
+.note.ev{margin:3px 0 0}
+.live{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.live span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.live b{display:block;font-size:14px;color:var(--tx);letter-spacing:0;margin-top:2px}`;
 
   const TEMPLATE = `
 <section class="hero" aria-label="Orquestación Semántica Recursiva Autoevolutiva Nivel 4">
@@ -334,7 +483,14 @@ canvas{display:block;width:100%;height:260px}
   <div class="chips" data-k="chips"></div>
   <button class="cta" type="button" data-a="go">Ver la orquestación después del match ↓</button>
 </section>
+<section class="links" aria-label="Enlaces de la página de inicio">
+  <h2>13 enlaces · un solo formato Paymexbtc Core</h2>
+  <p>Cada enlace usa la misma estructura del enjambre de 33 agentes. El contenido es el de cada sitio: su flujo, su orquestador foco,
+  su hipótesis y su tesis. Son supuestos por validar, no resultados.</p>
+  <div class="lgrid" data-k="links"></div>
+</section>
 <section class="swarm" data-k="swarm" aria-label="Orquestación después del match">
+ <div class="cols"><div class="main">
   <div class="top"><div><h2><span class="mini" aria-hidden="true">${SIMBOLO}</span>Paymexbtc Core · Orquestación N4</h2>
     <p>Enjambre de 33 agentes · después del match: proveedor China → tendencia → FX MXN/CNY → SPEI</p></div>
     <div class="stats"><div class="stat"><b class="mono" data-k="sAg">0/33</b><span>Agentes activos</span></div>
@@ -365,6 +521,20 @@ canvas{display:block;width:100%;height:260px}
       soportes y resistencias de 20 velas y reversión a la media (z-score) para operar en alza y en baja. Datos simulados con fines
       demostrativos; no constituye asesoría de inversión ni promesa de rendimiento.</p></div>
   </div>
+ </div>
+ <aside class="card vc" aria-label="Panel para Venture Capital y hedge funds">
+  <div class="vch"><b>Panel VC · hedge fund</b><span>Orden: ejecución → desglose → tesis</span></div>
+  <div class="ph"><h3><span class="mono">FASE 1</span>Ejecución y despliegue multi-agente</h3>
+    <p>En vivo: AG-33 despierta a 4 orquestadores y cada uno sub-despliega sus agentes en cadena.</p>
+    <table class="vt"><thead><tr><th>Nivel</th><th>Agente</th><th>Rol</th><th>Desplegados</th><th>Último evento</th></tr></thead>
+    <tbody data-k="vc1"></tbody></table></div>
+  <div class="ph"><h3><span class="mono">FASE 2</span>Qué hizo Pay Mex, paso a paso</h3>
+    <p>Cada fase de la corrida actual, con la evidencia que acaba de registrar la bitácora.</p>
+    <table class="vt"><thead><tr><th>#</th><th>Fase</th><th>Qué hizo Pay Mex</th><th>Estado</th></tr></thead>
+    <tbody data-k="vc2"></tbody></table></div>
+  <div class="ph"><h3><span class="mono">FASE 3</span>Hipótesis y tesis de inversión</h3>
+    <div data-k="vc3lock" class="lock"></div><div data-k="vc3" hidden></div></div>
+ </aside></div>
 </section>`;
 
   const SVGNS = "http://www.w3.org/2000/svg";
@@ -397,9 +567,12 @@ canvas{display:block;width:100%;height:260px}
       this.sitio = this.getAttribute("sitio") || "Pay Mex";
       this.modulo = this.getAttribute("modulo") || "Orquestación N4";
       Object.assign(this, { pos: layout(), edges: buildEdges(), tab: "log", speed: 3, playing: true, visible: true, history: [], run: 0, phase: 0 });
+      Object.assign(this, { enlace: enlaceDe(this.sitio), unlocked: false });
       this.reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       this.renderHero();
+      this.renderLinks();
       this.renderStatic();
+      this.buildVc();
       this.buildGraph();
       this.bind();
       this.reset("base");
@@ -432,6 +605,125 @@ canvas{display:block;width:100%;height:260px}
         const on = key.includes(s.toLowerCase());
         this.$("chips").append(el("span", { class: on ? "chip on" : "chip" }, s));
       });
+    }
+
+    /* ---------- Enlaces de la página de inicio ---------- */
+    renderLinks() {
+      const here = this.enlace ? this.enlace[0] : "";
+      this.$("links").replaceChildren(...ENLACES.map(([name, flujo, foco, urls, hip, tesis, metrica]) => {
+        const on = name === here;
+        const card = el("article", { class: on ? "lk on" : "lk", "aria-label": `Paymexbtc Core · ${name}` });
+        const head = el("div", { class: "lkh" });
+        const title = el("div");
+        title.append(el("b", {}, `Paymexbtc Core · ${name}`), el("p", {}, `Enjambre de 33 agentes · ${flujo}`));
+        head.append(title, el("span", { class: "badge" }, on ? "Estás aquí" : "Enlace"));
+        const stats = el("div", { class: "lks" });
+        [["33", "agentes"], ["4", "orquestadores"], ["8", "fases"], [foco, "foco"]].forEach(([v, k]) => {
+          const box = el("span");
+          box.append(el("b", { class: "mono" }, v), document.createTextNode(k));
+          stats.append(box);
+        });
+        const acts = el("div", { class: "lka" });
+        urls.forEach(([t, href]) => acts.append(el("a", { href, target: "_blank", rel: "noopener noreferrer" }, `Abrir ${t} ↗`)));
+        card.append(head, stats,
+          el("h4", {}, `Orquestador foco · ${foco} ${AGENT_BY_ID[foco][2]}`),
+          el("h4", {}, "Hipótesis"), el("p", { class: "t" }, hip),
+          el("h4", {}, "Tesis"), el("p", { class: "t" }, tesis),
+          el("h4", {}, "Métrica a validar"), el("p", { class: "t" }, metrica), acts);
+        return card;
+      }));
+    }
+
+    /* ---------- Panel VC: estructura fija; renderVc solo actualiza valores ---------- */
+    buildVc() {
+      const e = this.enlace;
+      const box = this.$("vc3");
+      const ht = el("div", { class: "ht" });
+      const block = (h, t) => { const d = el("div"); d.append(el("h4", {}, h), el("p", {}, t)); return d; };
+      ht.append(
+        block("Hipótesis · producto único N4", "Un solo enjambre de 33 agentes puede ejecutar de punta a punta la importación México–China: match, tendencia, compra, cambio de divisas, pago y aprendizaje."),
+        block(`Hipótesis · ${e ? e[0] : this.sitio}`, e ? e[4] : "Este sitio usa la orquestación N4 completa."),
+        block(`Tesis · ${e ? e[0] : this.sitio}`, e ? e[5] : "Cada sitio es una puerta de entrada al mismo enjambre."));
+      const live = el("div", { class: "live" });
+      [["vSpread", "Spread FX de la corrida"], ["vExp", "Exposición cubierta"], ["vPnl", "Resultado FX sim."]].forEach(([k, t]) => {
+        const s = el("span");
+        s.append(document.createTextNode(t), el("b", { class: "mono", "data-k": k }, "—"));
+        live.append(s);
+      });
+      const table = (heads, rows) => {
+        const t = el("table", { class: "vt" });
+        const hr = el("tr");
+        heads.forEach((h) => hr.append(el("th", {}, h)));
+        const tb = el("tbody");
+        rows.forEach((r) => { const tr = el("tr"); r.forEach((c) => tr.append(el("td", {}, c))); tb.append(tr); });
+        const th = el("thead"); th.append(hr);
+        t.append(th, tb);
+        return t;
+      };
+      box.append(ht,
+        el("h4", {}, "Por qué genera retorno"), table(["Motor de ingreso", "Mecanismo", "Palanca de escala"], MOTORES),
+        el("h4", {}, "Riesgo y control (hedge fund)"), table(["Riesgo", "Centinela que lo vigila"], RIESGOS),
+        el("h4", {}, "Corrida actual · números simulados"), live,
+        el("h4", {}, "Métrica que valida la tesis"), el("p", { class: "note" }, e ? e[6] : "Órdenes ejecutadas por el enjambre y margen por orden."),
+        el("p", { class: "note" }, "Retorno esperado = órdenes × (comisión + spread FX cubierto) + suscripciones, con costo marginal que baja en cada corrida. Es una hipótesis: todas las cifras son simuladas y no constituyen asesoría de inversión ni promesa de rendimiento."));
+      this.rows1 = DESPLIEGUE.map(([lvl, id, rol, ids]) => {
+        const tr = el("tr", { class: e && id === e[2] ? "f" : "" });
+        const meter = el("span", { class: "meter" }); const fill = el("i", { style: "width:0%" }); meter.append(fill);
+        const cnt = el("td", { class: "mono" }); const n = el("span"); cnt.append(meter, n);
+        const last = el("td", {}, "—");
+        tr.append(el("td", { class: "mono" }, lvl), el("td", { class: "mono" }, id), el("td", {}, rol), cnt, last);
+        this.$("vc1").append(tr);
+        return { ids, fill, n, last, key: id };
+      });
+      this.rows2 = PHASES.map((p, i) => {
+        const tr = el("tr");
+        const what = el("td"); const ev = el("div", { class: "note ev" });
+        what.append(document.createTextNode(PASOS[i]), ev);
+        const st = el("td", { class: "mono" });
+        tr.append(el("td", { class: "mono" }, String(i + 1).padStart(2, "0")), el("td", {}, p), what, st);
+        this.$("vc2").append(tr);
+        return { tr, ev, st };
+      });
+    }
+
+    record(ph, id, text) {
+      this.maxPhase = Math.max(this.maxPhase, ph);
+      this.phaseLog[ph] = `${id} · ${text}`;
+      const row = this.rows1.find((r) => r.ids.includes(id));
+      if (row) this.groupLog[row.key] = text;
+      if (ph === PHASES.length - 1) this.unlocked = true;
+    }
+
+    renderVc(s) {
+      if (!this.rows1) return;
+      this.rows1.forEach((r) => {
+        const on = r.ids.filter((id) => this.seen.has(id)).length;
+        r.fill.style.width = `${(100 * on) / r.ids.length}%`;
+        r.n.textContent = `${on}/${r.ids.length}`;
+        r.last.textContent = this.groupLog[r.key] || "En espera";
+      });
+      this.rows2.forEach((r, i) => {
+        const done = i < this.phase || (i === this.phase && this.i >= SCRIPT.length);
+        const cur = i === this.phase && this.i > 0 && !done;
+        r.tr.className = cur ? "cur" : "";
+        r.st.className = `mono ${done ? "ok" : cur ? "run" : "wait"}`;
+        r.st.textContent = done ? "✓ Hecho" : cur ? "● En curso" : "Pendiente";
+        r.ev.textContent = this.phaseLog[i] || "";
+      });
+      const lock = this.$("vc3lock");
+      const box = this.$("vc3");
+      if (this.unlocked) {
+        lock.hidden = true; box.hidden = false;
+        this.$("vSpread").textContent = mxn(s.total - s.total / SPREAD);
+        this.$("vExp").textContent = mxn(s.total * s.fxa.hedge);
+        this.$("vPnl").textContent = mxn(this.fx.pnl);
+        return;
+      }
+      lock.hidden = false; box.hidden = true;
+      const done = Math.round((100 * this.i) / SCRIPT.length);
+      const meter = el("span", { class: "meter" }); meter.append(el("i", { style: `width:${done}%` }));
+      lock.replaceChildren(meter, document.createTextNode(`Se abre al terminar la ejecución (${done}% de la corrida).`),
+        el("button", { class: "btn", type: "button", "data-a": "thesis" }, "Ver la tesis ahora"));
     }
 
     renderStatic() {
@@ -538,6 +830,7 @@ canvas{display:block;width:100%;height:260px}
       else if (a === "zin" || a === "zout") this.zoom(a === "zin" ? 0.8 : 1.25);
       else if (a === "fit") this.zoom(0);
       else if (a === "full") this.fullscreen();
+      else if (a === "thesis") { this.unlocked = true; this.renderVc(this.state()); }
       else if (s) this.reset(s);
       else if (tab) this.showTab(tab);
       else if (ph !== undefined) this.jumpPhase(Number(ph));
@@ -568,6 +861,7 @@ canvas{display:block;width:100%;height:260px}
     reset(scn) {
       Object.assign(this, {
         scn, run: this.run + 1, i: 0, t0: 0, phase: 0, active: new Set(), links: 0,
+        seen: new Set(), maxPhase: -1, phaseLog: {}, groupLog: {},
         trends: stepTrends(makeTrends(), scn === "viral"), fx: makeFx(scn),
         qty: 2000 + Math.round(Math.random() * 6) * 500, price: 6 + Math.random() * 8,
         sim: 0.88 + Math.random() * 0.1, reliab: 82 + Math.round(Math.random() * 15),
@@ -628,7 +922,9 @@ canvas{display:block;width:100%;height:260px}
       this.activate(a);
       this.activate(b);
       this.pulse(a, b);
-      this.addLog(b, msg(s));
+      const text = msg(s);
+      this.addLog(b, text);
+      this.record(ph, b, text);
       this.setTip(b);
       this.updateStats(s);
       this.renderTrends();
@@ -640,6 +936,7 @@ canvas{display:block;width:100%;height:260px}
       const s = this.state();
       const entry = { run: this.run, scn: this.scn, sku: s.top.name, score: s.top.score, pnl: this.fx.pnl, hedge: s.fxa.hedge };
       this.history = [entry, ...this.history].slice(0, 8);
+      this.unlocked = true; // la corrida completa ya demostró la ejecución: se abre la tesis
       this.reset(this.scn);
     }
 
@@ -647,6 +944,7 @@ canvas{display:block;width:100%;height:260px}
       const n = this.nodeEls[id];
       if (!n) return;
       if (id.startsWith("AG")) this.active.add(id);
+      this.seen.add(id);
       n.halo.setAttribute("opacity", 0.22);
       n.body.setAttribute("stroke-opacity", 1);
       setTimeout(() => n.halo.setAttribute("opacity", 0.07), 900);
@@ -703,6 +1001,7 @@ canvas{display:block;width:100%;height:260px}
         else b.removeAttribute("aria-current");
       });
       this.renderMatch(s);
+      this.renderVc(s);
     }
 
     renderMatch(s) {
