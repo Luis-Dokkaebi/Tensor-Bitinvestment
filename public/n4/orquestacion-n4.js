@@ -20,7 +20,7 @@
   if (typeof window === "undefined" || !window.customElements || customElements.get("orquestacion-n4")) return;
 
   const SOLUCIONES = ["Deep Supplier", "Tendencias", "Open Bank", "Quantum HFT", "Investment", "Bitinvestment",
-    "Tensor", "Alfa", "Gamma", "Omega", "Safe", "App", "Triple"];
+    "Tensor", "Alfa", "Gamma", "Omega", "Safe", "App", "Triple", "Usuario", "VC"];
 
   /* ---------- Enlaces de la página de inicio: un formato, la tesis propia de cada sitio ----------
    * [solución, flujo, orquestador foco, enlaces [texto, url], hipótesis, tesis, métrica a validar]
@@ -79,6 +79,14 @@
       "Tres productos separados (seguro FX, tesorería y agentes recursivos) prueban cada propuesta de valor por su cuenta.",
       "Los componentes compartidos bajan el costo de cada producto nuevo. Se venden juntos o por separado.",
       "Conversión de cada uno de los tres enlaces por separado"],
+    ["Usuario", "app de usuario · tendencia → costo puesto → decisión", "AG-09", [["pay-mex-user", "https://pay-mex-user.vercel.app"]],
+      "El usuario final compra mejor si ve la tendencia, el costo puesto en su estado y una recomendación clara antes de pagar.",
+      "La app de usuario es la puerta de la demanda: cada decisión registrada alimenta tendencias, match y FX del enjambre.",
+      "Cotizaciones que terminan en pedido autorizado"],
+    ["VC", "radar de oportunidades → costo puesto → decisión", "AG-05", [["paymex-vc", "https://paymex-vc.vercel.app"]],
+      "Un radar con evidencia y costo puesto real permite decidir un lote piloto con menos riesgo que comprar a ciegas.",
+      "Descubrimiento → Entrega en una sola cadena: Pay Mex cobra en abastecimiento y ejecución, con agentes de Kiilonova.",
+      "Oportunidades guardadas que pasan a lote piloto"],
   ];
   // Coincidencia más larga: "Pay Mex Bitinvestment" es Bitinvestment, no Investment.
   const enlaceDe = (sitio) => {
@@ -360,6 +368,173 @@
     [7, "AG-33", "AG-02", (s) => `Planificador recursivo reinicia: la corrida ${s.run + 1} hereda lo aprendido.`],
   ];
 
+  /* ---------- Perfil del enjambre por sitio ----------
+   * El grafo, las fases y el motor son los mismos en todos los sitios (un solo producto N4).
+   * Cada sitio cambia su caso (panel izquierdo) y abre cada fase con su propio evento,
+   * que también es el «qué hizo Pay Mex» del panel VC. [de, a, texto] por fase 01–08. */
+  const PERFILES = {
+    "Deep Supplier": { panel: ["Match profundo (persona moral)", [["Comprador", "Comercializadora Deep Supplier, S.A. de C.V. (demo)"],
+      ["Proveedor en China", "Shenzhen Lianfa Trading Co., Ltd. (demo)"], ["Criterio", "Similitud semántica + fábrica auditada"]]], pasos: [
+      ["PCN", "AG-05", "Deep Supplier compara 3 proveedores candidatos por similitud semántica con el pedido."],
+      ["AG-05", "AG-09", "Deep Supplier cruza la tendencia con la capacidad real de cada fábrica."],
+      ["AG-05", "AG-13", "El SKU solo se aprueba si el proveedor elegido surte el MOQ a tiempo."],
+      ["AG-05", "AG-15", "El costo del proveedor se convierte a MXN con el spot para comparar margen."],
+      ["AG-07", "AG-20", "La confiabilidad del proveedor entra al cálculo de la cobertura."],
+      ["AG-05", "AG-08", "Deep Supplier negocia precio y MOQ con el proveedor mejor calificado."],
+      ["AG-31", "BMX", "El pago se concilia contra la orden del proveedor verificado."],
+      ["AG-03", "AG-07", "El resultado de la orden actualiza el scoring del proveedor para el próximo match."]] },
+    Tendencias: { panel: ["Señal de tendencias", [["Fuente", "Influencers y redes (demo, sin scraping)"],
+      ["Modelo", "Perceptrón 4·5·1"], ["Uso", "Decidir qué comprar antes del pico"]]], pasos: [
+      ["INF", "AG-09", "Tendencias abre la corrida: lee menciones de influencers antes del match."],
+      ["AG-09", "AG-11", "El detector de viralidad separa la moda pasajera de la demanda sostenida."],
+      ["AG-12", "AG-13", "El SKU se elige por pronóstico de demanda, no por intuición."],
+      ["AG-09", "AG-15", "El pico de moda estimado define el plazo de la cobertura cambiaria."],
+      ["AG-28", "AG-09", "Centinela de sesgo: la señal no puede depender de un solo influencer."],
+      ["IA1", "IA2", "La señal DE MODA autoriza la compra antes del pico."],
+      ["AG-31", "BMX", "Venta y pago se registran para medir la señal contra ventas reales."],
+      ["AG-03", "AG-11", "La precisión de la señal reentrena la red de tendencias."]] },
+    "Open Bank": { panel: ["Piloto Openbank México (propuesta)", [["Banco", "Openbank México (propuesta, sin conexión)"],
+      ["Capas", "13 startups modulares como agentes"], ["Núcleo bancario", "Sin cambios"]]], pasos: [
+      ["AG-33", "AG-01", "Open Bank: la gobernanza N4 conecta las 13 capacidades como agentes sin tocar el núcleo del banco."],
+      ["AG-01", "AG-09", "Se activa la capacidad de inteligencia comercial para el cliente PyME del banco."],
+      ["AG-02", "AG-13", "El planificador sigue la matriz de priorización con pesos editables."],
+      ["AG-01", "AG-15", "Capacidad FX del banco: cotiza MXN/CNY al cliente PyME."],
+      ["AG-04", "AG-21", "Las políticas del banco se aplican como límites de los centinelas."],
+      ["AG-01", "IA2", "La decisión de compra queda trazable para el comité del banco."],
+      ["IA3", "BMX", "Liquidación SPEI dentro del flujo del banco, sin custodia de Pay Mex."],
+      ["AG-03", "AG-01", "El piloto se mide por adopción de cada cliente del banco."]] },
+    "Quantum HFT": { panel: ["Ejecución KIILONOVA × PAY MEX", [["Motor", "C++ / Rust de referencia (demo)"],
+      ["Mercado", "MXN/CNY sintético con semilla fija"], ["Objetivo", "Menor costo de ejecución en bps"]]], pasos: [
+      ["AG-33", "AG-15", "Quantum HFT: el orquestador FX despierta primero para preparar la ejecución."],
+      ["AG-15", "AG-16", "El motor mide microestructura y volatilidad antes de que llegue la orden."],
+      ["AG-13", "AG-15", "El tamaño del SKU define el monto a ejecutar."],
+      ["MFX", "AG-16", "Libro sintético MXN/CNY: spread y profundidad por nivel."],
+      ["AG-30", "AG-20", "Centinela de latencia: la ejecución entra en la ventana objetivo."],
+      ["AG-15", "IA3", "La orden FX se divide en tramos para bajar el impacto de mercado."],
+      ["IA3", "IA3.1", "Ejecución registrada con su costo en puntos base."],
+      ["AG-03", "AG-17", "El costo de ejecución recalibra los parámetros del motor."]] },
+    Investment: { panel: ["Memo de inversión · SFOS", [["Producto", "Semantic Financial Operating System"],
+      ["Validación", "Plan de 90 días"], ["Evidencia", "Ningún dato marcado como VALIDADO"]]], pasos: [
+      ["AG-33", "AG-01", "Investment: el sistema operativo financiero abre un expediente por PyME importadora."],
+      ["AG-01", "AG-09", "Línea de ingreso 1: inteligencia comercial por suscripción."],
+      ["AG-02", "AG-13", "La selección de SKU pasa por el nivel de autonomía que permite la gobernanza."],
+      ["AG-01", "AG-15", "Línea de ingreso 2: FX con tipo de cambio fijo al cliente."],
+      ["AG-04", "AG-20", "Línea de ingreso 3: cobertura cobrada al cliente."],
+      ["AG-01", "IA2", "Línea de ingreso 4: el pago de la orden pasa por Pay Mex."],
+      ["AG-31", "BMX", "El ingreso por cuenta se consolida en el expediente."],
+      ["AG-03", "AG-02", "La retención de la cuenta alimenta el plan de 90 días."]] },
+    Bitinvestment: { panel: ["Alianza con fondo (exploratoria)", [["Socios", "PAY MEX + KIILONOVA + BITINVESTMENT"],
+      ["Quant Lab", "Monte Carlo FX"], ["Tracción", "Reportada por el fundador, sin validar"]]], pasos: [
+      ["AG-33", "AG-15", "Bitinvestment: el flujo México–China se trata como exposición que un fondo puede gestionar."],
+      ["AG-09", "AG-12", "La demanda pronosticada estima el flujo FX del próximo mes."],
+      ["AG-13", "AG-20", "Cada SKU aprobado suma monto al libro de exposición."],
+      ["AG-15", "AG-16", "Quant Lab: Monte Carlo del MXN/CNY con régimen de volatilidad."],
+      ["AG-20", "AG-21", "El fondo cubre una parte; el resto queda dentro del límite de exposición."],
+      ["AG-15", "IA3", "La orden FX se suma al flujo del mes para el fondo."],
+      ["IA3", "BMX", "Liquidación conciliada; el reparto del spread con el fondo es un supuesto."],
+      ["AG-03", "AG-16", "El error del Monte Carlo fuera de muestra queda registrado para el comité."]] },
+    Tensor: { panel: ["Tensor Intelligence", [["Tensor", "X[activo, variable, tiempo, mercado]"],
+      ["Factores", "Descomposición CP / Tucker"], ["Datos", "Simulador determinista (DEMO)"]]], pasos: [
+      ["AG-33", "AG-15", "Tensor: la operación entra como una nueva rebanada del tensor de mercado."],
+      ["AG-10", "AG-15", "Los embeddings de tendencia se agregan como variable del tensor."],
+      ["AG-12", "AG-16", "Descomposición CP: factores latentes que explican demanda y precio."],
+      ["MFX", "AG-16", "Descomposición Tucker sobre MXN/CNY y criptoactivos: régimen actual."],
+      ["AG-29", "AG-20", "Se vigila la deriva de los factores antes de fijar la cobertura."],
+      ["AG-15", "IA2", "La decisión usa el factor de riesgo, no un indicador suelto."],
+      ["IA3", "IA3.1", "La ejecución se registra para validar el factor fuera de muestra."],
+      ["AG-03", "AG-29", "El poder explicativo fuera de muestra se actualiza con validación estricta."]] },
+    Alfa: { panel: ["Piloto institucional · custodia cero", [["Contraparte", "Mesa institucional en evaluación"],
+      ["Motores", "13 en Rust + C++"], ["Custodia", "Cero: Pay Mex no toca fondos"]]], pasos: [
+      ["AG-33", "AG-15", "Alfa: el piloto arranca con custodia cero; Pay Mex no toca los fondos de la mesa."],
+      ["AG-15", "AG-16", "Latencia comparada: ruta actual ~15 ms frente al motor ~35 µs (simulado)."],
+      ["AG-13", "AG-15", "El tamaño de la orden define cuál de los 13 motores entra al piloto."],
+      ["MFX", "AG-15", "Motor de cotización de baja latencia sobre MXN/CNY."],
+      ["AG-24", "AG-20", "El riesgo de contraparte se revisa antes de cubrir."],
+      ["AG-15", "IA3", "Orden enviada al motor; el impacto se mide en puntos base."],
+      ["IA3", "BMX", "Liquidación por SPEI con custodia cero."],
+      ["AG-03", "AG-02", "La mejora de PnL en bps se documenta para pasar de piloto a licencia."]] },
+    Gamma: { panel: ["Cohorte de 13 comerciantes", [["Cohorte", "13 comerciantes que ya importan de China"],
+      ["Ruta", "Trade → Safe → Bank → Solution"], ["Comerciante", "Integrante de la cohorte (demo)"]]], pasos: [
+      ["CMX", "AG-05", "Gamma: un comerciante de la cohorte de 13 abre una orden recurrente."],
+      ["AG-09", "AG-12", "La frecuencia de órdenes de la cohorte entra al pronóstico de demanda."],
+      ["AG-13", "AG-05", "Trade: el SKU se compra al proveedor mejor calificado."],
+      ["AG-15", "AG-16", "Bank: el comerciante paga en MXN con tipo de cambio fijo."],
+      ["AG-20", "AG-21", "Safe: la orden queda cubierta contra el tipo de cambio."],
+      ["IA2", "IA2.1", "Orden emitida; el ingreso por orden entra a la ecuación de ARR."],
+      ["IA3", "BMX", "Liquidación SPEI; la capa Bank suma ingreso por cliente."],
+      ["AG-03", "AG-02", "Solution: retención y frecuencia de la cohorte actualizan el memorándum."]] },
+    Omega: { panel: ["Factura #EX-2026-89", [["Factura", "USD 250,000 · 60 días"],
+      ["Corredor", "México–China"], ["Estrategias", "Sin cobertura, forward, opción, collar, factoraje"]]], pasos: [
+      ["CMX", "AG-15", "Omega: la factura #EX-2026-89 (USD 250,000 a 60 días) entra al expediente."],
+      ["AG-09", "AG-12", "La demanda pronosticada confirma el plazo de pago de la factura."],
+      ["AG-13", "AG-20", "El monto de la factura fija la exposición a cubrir."],
+      ["MFX", "AG-16", "Escenarios del tipo de cambio a 60 días con volatilidad estocástica."],
+      ["AG-20", "AG-22", "Se comparan las estrategias por CVaR del importador."],
+      ["AG-15", "IA3", "Se elige la estrategia con menor CVaR."],
+      ["IA3", "BMX", "La cobertura se liquida y se cobra como servicio por factura."],
+      ["AG-03", "AG-20", "El CVaR realizado reentrena la selección de estrategia."]] },
+    Safe: { panel: ["Expediente EXP-DEMO-0001", [["Productos", "Seguro FX y seguro de mercancía (separados)"],
+      ["Laboratorio", "Actuarial propio"], ["Pólizas", "No se emiten: DEMO"]]], pasos: [
+      ["CMX", "AG-15", "Safe: se abre el expediente de importación EXP-DEMO-0001."],
+      ["AG-09", "AG-12", "La demanda estimada define el valor de la mercancía asegurada."],
+      ["AG-13", "AG-20", "El valor del SKU se suma a la suma asegurada de mercancía."],
+      ["MFX", "AG-16", "Monte Carlo del tipo de cambio: VaR y ES al 95 y 99 %."],
+      ["AG-20", "AG-22", "Se calcula la prima FX; el seguro de mercancía se cotiza por separado."],
+      ["AG-04", "IA2", "Aprobación humana bloqueante antes de emitir (demo, sin póliza real)."],
+      ["IA3", "BMX", "La prima se cobra por expediente."],
+      ["AG-03", "AG-29", "Pérdida contra prima alimenta el laboratorio actuarial."]] },
+    App: { panel: ["Comerciante en la app", [["Temporada", "Venta del 24 de diciembre de 2026"],
+      ["Origen", "China, Bangladesh o Vietnam"], ["Producto", "Crédito de materiales + seguro FX"]]], pasos: [
+      ["CMX", "AG-09", "App: el comerciante pide crédito de materiales para la temporada del 24 de diciembre."],
+      ["AG-09", "AG-11", "La app muestra qué artículos están de moda para la temporada."],
+      ["AG-13", "IA2", "El crédito se asigna solo al SKU que llega a tiempo."],
+      ["AG-15", "AG-16", "La app muestra el tipo de cambio México–China antes de confirmar."],
+      ["AG-20", "AG-21", "El seguro FX se activa dentro de la app."],
+      ["IA2", "IA2.1", "La orden al proveedor se paga con el crédito de la app."],
+      ["IA3", "BMX", "El comerciante paga en MXN por SPEI."],
+      ["AG-03", "AG-02", "Se mide el uso de crédito y pago por cliente activo."]] },
+    Triple: { panel: ["Tres links · un enjambre", [["A · fx-shield", "Seguro FX, Monte Carlo y Markov"],
+      ["B · risk-treasury", "Sin cobertura vs forward vs opción"], ["C · dynamic", "Agentes recursivos y gobernanza"]]], pasos: [
+      ["AG-33", "AG-01", "Triple: un solo enjambre alimenta los tres links con componentes compartidos."],
+      ["AG-01", "AG-09", "Dynamic: los agentes recursivos evalúan la tendencia."],
+      ["AG-02", "AG-13", "Dynamic: el planificador recursivo propone el SKU."],
+      ["MFX", "AG-16", "FX Shield: Monte Carlo y motor de Markov sobre el tipo de cambio."],
+      ["AG-20", "AG-22", "Risk Treasury: sin cobertura vs forward vs opción (Garman-Kohlhagen)."],
+      ["AG-01", "IA2", "La gobernanza inmutable registra la decisión de compra."],
+      ["IA3", "BMX", "El costo puesto se liquida y se concilia."],
+      ["AG-03", "AG-02", "La conversión se mide por separado en cada uno de los tres links."]] },
+    Usuario: { panel: ["Usuario final (PWA)", [["Usuario", "Comprador en móvil, desde 360 px"],
+      ["Ubicación", "Estado elegido por el usuario"], ["Regla", "Ninguna compra sin autorización"]]], pasos: [
+      ["CMX", "AG-09", "Usuario: el usuario abre la app y elige su estado."],
+      ["AG-09", "AG-11", "La app muestra las tendencias con su fuente y su etiqueta DEMO."],
+      ["AG-13", "IA2", "Recomendación: COMPRAR, ESPERAR, NEGOCIAR, CAMBIAR o NO COMPRAR."],
+      ["AG-15", "AG-16", "Costo puesto calculado con un tipo de cambio supuesto (no Banxico)."],
+      ["AG-20", "AG-21", "El riesgo cambiario lo asume Pay Mex, no el usuario."],
+      ["IA2", "IA2.1", "La compra ocurre solo con autorización explícita del usuario."],
+      ["IA3", "BMX", "Pago por SPEI y pedido con línea de tiempo."],
+      ["AG-03", "AG-02", "La decisión del usuario alimenta la siguiente recomendación."]] },
+    VC: { panel: ["Radar de oportunidades", [["Radar", "Tarjetas con evidencia (demo)"],
+      ["Costo puesto", "Valor en aduana + IGI + DTA + IVA"], ["Agentes", "Arquitectura de Kiilonova"]]], pasos: [
+      ["AG-33", "AG-05", "VC: el radar de oportunidades entrega una tarjeta con evidencia."],
+      ["INF", "AG-09", "La evidencia de creadores y demanda se adjunta a la oportunidad."],
+      ["AG-13", "AG-05", "La oportunidad se compara lado a lado con las guardadas."],
+      ["AG-15", "AG-16", "Costo puesto en México: FOB, flete, seguro, IGI, DTA e IVA."],
+      ["AG-20", "AG-22", "Se simulan escenarios antes de decidir."],
+      ["IA2", "IA2.1", "Decisión: participar, lote piloto o no participar."],
+      ["IA3", "BMX", "Solicitud de cotización y seguimiento del pedido."],
+      ["AG-03", "AG-02", "El resultado del lote piloto ajusta el radar."]] },
+  };
+  // Inserta el evento propio del sitio al inicio de cada fase del guion común.
+  const guionDe = (perfil) => {
+    if (!perfil) return SCRIPT;
+    return SCRIPT.flatMap((row, i) => {
+      const ph = row[0];
+      if (i > 0 && SCRIPT[i - 1][0] === ph) return [row];
+      const [a, b, text] = perfil.pasos[ph];
+      return [[ph, a, b, () => text], row];
+    });
+  };
+
   // Marca Paymex BTC (fuente: Luis-Dokkaebi/PayMexTriple · brand/)
   const SIMBOLO = `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 962 1296"><path fill-rule="evenodd" fill="currentColor" d="M 302 3.1 C 264.2 11.2,235.3 38.5,225.3 75.6 C 222.6 85.5,222.6 85.6,222.2 127.7 L 221.9 169.9 157.7 170.2 L 93.5 170.6 83.5 173.3 C 44.7 183.8,15 213.5,4.2 252.7 L 1.5 262.5 1.5 648 C 1.5 1065.2,1.1 1038,6.8 1055 C 17.3 1086.8,43 1112.9,74.5 1123.7 C 91.2 1129.4,89.5 1129.3,158.2 1129.7 L 222 1130.1 222 1156.9 C 222 1171.7,222.5 1188.3,223 1193.9 C 228.9 1251.4,277.2 1294.7,335 1294.4 C 389.1 1294.1,433.6 1257,444.5 1203 C 445.8 1196.6,446.1 1174.8,446.7 1052.8 L 447.3 910 349.4 909.8 L 251.5 909.5 246.6 907 C 239.6 903.4,230.3 892.9,225.2 882.8 L 221 874.4 221 657.4 C 221 416.1,220.4 435.9,227.9 420.5 C 233 410.1,241.4 401.5,251.3 396.6 C 265.7 389.5,248.3 390,486.5 390 L 701.5 390 707.3 392.4 C 721.6 398.3,733.2 408,737.9 417.9 L 740.5 423.5 740.8 517.8 L 741 612 851 612 L 961 612 961 444.8 C 961 263,961.1 268,955.4 250 C 944.5 215.3,916.9 187,882.7 175.5 C 867.5 170.4,860.7 170,794.3 170 L 733.1 170 732.8 127.8 C 732.4 85.9,732.4 85.4,729.8 75.9 C 720.2 40.4,694.3 14.4,658.7 4.3 C 645.1 0.5,606 -0.3,590 3 C 551.5 10.8,522.4 38,512.2 75.9 C 509.7 85.4,509.6 86,509.2 127.8 L 508.8 170 477.5 170 L 446.1 170 445.8 127.8 C 445.4 85.6,445.4 85.5,442.7 75.6 C 433.2 40.4,407.3 14.4,371.7 4.3 C 358.6 0.6,317 -0.1,302 3.1 M 536.3 686.8 C 526.3 690.3,519.2 698.3,517 708.4 C 516.2 712,516 757.5,516.2 865 L 516.5 1016.5 519.3 1022.2 C 522.5 1028.6,527.3 1033.3,533.9 1036.4 L 538.5 1038.5 693 1038.5 L 847.5 1038.5 853.2 1035.7 C 859.6 1032.5,864.3 1027.7,867.4 1021.1 L 869.5 1016.5 869.5 862 L 869.5 707.5 867.4 702.9 C 864.3 696.3,859.6 691.5,853.2 688.3 L 847.5 685.5 694.5 685.3 C 549.7 685.1,541.2 685.1,536.3 686.8"/></svg>`;
   const LOGOTIPO = `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1763 249"><path fill-rule="evenodd" fill="currentColor" d="M 57.6 0.7 C 47.8 3.2,42 12.6,42 25.9 L 42 32.8 28.2 33.2 C 10.7 33.6,4.9 36.8,1.1 47.9 C -0.4 52.6,-0.5 196.8,1.1 202.5 C 2.5 207.6,10.3 215.4,15 216.3 C 16.8 216.7,23.6 217,30.1 217 L 42 217 42 222.2 C 42 246.1,64.4 257.8,79.8 242 C 84.6 237,85 234.1,85 203.2 L 85 175 66.1 175 L 47.2 175 44.6 171.9 L 42 168.8 42 126.7 C 42 86.6,42.1 84.3,44 81.3 C 47.8 75,47.6 75,93.2 75 C 146.3 75,142 72.8,142 99.7 L 142 118 163 118 L 184 118 184 83.1 L 184 48.2 180.8 43.4 C 174.7 34.5,170.9 33.1,152.8 33 L 141 33 141 24.8 C 141 14.9,139 9.8,133.6 5.3 C 123.3 -3.1,107.8 -0.9,100.5 10 C 97.9 13.9,97.5 15.5,97.2 23.7 L 96.8 33 90.9 33 L 85 33 85 24.8 C 85 13.7,83.8 9.8,79 5.7 C 73.2 0.8,64.9 -1.1,57.6 0.7 M 1665.4 72.5 C 1636 76.5,1618 90.9,1612.6 114.7 C 1603.2 156.4,1633.6 183.3,1690 183.3 C 1717.2 183.2,1737.6 175.3,1752.3 159.1 C 1756.5 154.4,1762 144.7,1762 142.1 C 1762 140.2,1713.5 140.6,1712 142.5 C 1701.5 155.1,1677.7 156.1,1666.4 144.4 C 1650.3 127.8,1662.6 100,1686.1 100 C 1698.2 100,1710.1 104.6,1712.9 110.4 L 1714.3 113.3 1728.4 112.7 C 1736.1 112.3,1746.7 112,1751.8 112 C 1762.7 112,1762.7 112,1757.3 101.8 C 1750.8 89.4,1741.9 81.5,1728 76 C 1716.7 71.4,1685.7 69.7,1665.4 72.5 M 247.7 73.6 C 247.3 74,247 98.3,247 127.7 L 247 181 270 181 L 293 181 293 165.6 L 293 150.2 323.2 149.8 C 356.7 149.3,362.1 148.6,372.8 142.9 C 386.7 135.4,393.8 123.7,394 108.2 C 394.1 91.8,384.4 81.9,362.5 75.9 C 354.8 73.8,352.3 73.6,301.5 73.3 C 272.3 73.1,248.1 73.2,247.7 73.6 M 450.8 76.2 C 449.5 78,447.3 81.3,446 83.5 C 443.9 87,436.5 98.6,425.2 116 C 423.3 119,420.7 123.1,419.5 125 C 417.5 128.2,414 133.7,404.8 148 C 402.8 151,397.4 159.5,392.6 166.8 C 387.9 174.1,384 180.3,384 180.6 C 384 180.8,394.6 180.9,407.6 180.8 L 431.3 180.5 436.3 171.8 L 441.2 163 474.6 163 L 508.1 163 509.1 165.2 C 509.6 166.5,511.8 170.4,513.9 174 L 517.7 180.5 540.9 180.8 C 556.2 180.9,564 180.7,564 180 C 564 179.4,560.6 173.7,556.4 167.2 C 540.7 143,524.3 117.4,519.7 109.8 C 517.7 106.3,511.6 96.8,506.2 88.5 L 496.4 73.5 474.8 73.2 L 453.3 73 450.8 76.2 M 872.4 77.2 C 870.9 79.6,868.5 83.3,867 85.5 C 865.6 87.7,861.8 93.8,858.6 99 C 855.5 104.2,849.8 113.5,846.1 119.5 C 842.3 125.5,836.9 134.3,834.1 139 C 831.3 143.7,828.7 148.1,828.2 148.8 C 827.4 150,827.1 149.7,811.2 124 C 807.6 118.2,803.1 111,801.1 107.8 C 799.1 104.7,796 99.8,794.2 96.8 C 792.5 93.9,788.7 87.9,786 83.5 C 783.2 79.2,781 75.2,781 74.8 C 781 74.4,768.2 74,752.5 74 L 724 74 724 127.5 L 724 181 746.9 181 L 769.7 181 770.3 172.8 C 770.7 168.2,771 156.2,771.1 146 C 771.1 135.8,771.5 125.4,771.8 122.8 L 772.5 118.1 778.5 128.6 C 781.8 134.4,785.2 140.3,786.1 141.8 C 787 143.3,791.2 150.6,795.5 158 C 799.7 165.4,804.6 173.6,806.2 176.3 L 809.2 181 827.3 180.8 L 845.3 180.5 847 177.5 C 848 175.8,854.7 164.2,862 151.5 C 869.3 138.8,876 127.2,876.8 125.5 C 877.7 123.9,879.4 121,880.7 119.1 L 883 115.7 883 148.4 L 883 181 906 181 L 929 181 929 127 L 929 73 902 73 L 875 73 872.4 77.2 M 951 126 L 951 179 1016 179 L 1081 179 1081 166 L 1081 153 1040 153 L 999 153 999 145.5 L 999 138 1031.2 137.8 L 1063.5 137.5 1063.5 127.5 L 1063.5 117.5 1030.8 117.2 L 998 117 998 108.5 L 998 100 1037 100 L 1076.1 100 1075.8 86.8 L 1075.5 73.5 1013.2 73.2 L 951 73 951 126 M 1103.3 73.7 L 1087 74 1094.2 80.8 C 1098.2 84.5,1106 91.8,1111.5 97.1 C 1117 102.4,1126 110.8,1131.5 115.9 C 1137 121,1141.5 125.6,1141.5 126.1 C 1141.5 126.6,1129.7 138.8,1115.2 153.3 C 1100.8 167.8,1089 179.9,1089 180.3 C 1089 180.7,1099.3 181,1111.9 181 L 1134.7 181 1147.5 167.2 C 1154.6 159.7,1161.2 152.6,1162.2 151.5 C 1164 149.6,1164.3 149.8,1179.8 165.3 L 1195.5 181 1218 181 L 1240.5 181 1213.7 154.2 C 1199 139.5,1187 127,1187 126.3 C 1187 125.7,1199.5 113.7,1214.7 99.8 L 1242.4 74.5 1218.5 74.2 L 1194.5 73.9 1179.8 89.2 L 1165 104.5 1149.3 88.8 L 1133.5 73 1126.5 73.2 C 1122.6 73.3,1112.2 73.6,1103.3 73.7 M 1309 126 L 1309 179 1368.4 179 C 1432.9 179,1436.9 178.7,1448.3 173.5 C 1469.9 163.5,1468.2 133.1,1445.7 127.9 C 1440.4 126.6,1438 125,1441.6 125 C 1442.4 125,1445.2 123.6,1447.7 121.9 C 1458.7 114.3,1460.2 96.5,1450.6 86.2 C 1446.6 81.8,1440.2 78.6,1429.4 75.5 L 1420.8 73 1364.9 73 L 1309 73 1309 126 M 1473 86 L 1473 99 1494 99 L 1515 99 1515 139.5 L 1515 180 1538 180 L 1561 180 1561 139.5 L 1561 99 1581.5 99 L 1602 99 1602 86 L 1602 73 1537.5 73 L 1473 73 1473 86 M 544.5 76 C 545.5 77.1,558.8 90,574.1 104.7 L 602 131.4 602 156.2 L 602 181 625 181 L 648 181 648 155.6 L 648 130.3 659.2 119.4 C 665.4 113.4,678.3 100.7,688 91.3 L 705.5 74 679.5 74.1 L 653.5 74.1 639.6 90.1 C 631.9 98.8,625.3 106,625 106 C 624.6 106,618.8 100,612 92.8 C 605.2 85.5,598.4 78.3,597 76.8 L 594.5 74.1 568.6 74 C 542.8 74,542.7 74,544.5 76 M 292.6 99.7 C 292.3 100,292 105.7,292 112.2 L 292 124 309.2 124.2 C 332.8 124.5,336.5 124.3,341 122 C 351.5 116.7,349.9 105.3,338.2 101.7 C 333.3 100.1,293.9 98.4,292.6 99.7 M 1355 107.4 L 1355 116 1375.2 116 C 1386.4 116,1397.2 115.5,1399.3 114.9 C 1407 112.8,1409.4 106.6,1404.4 101.9 C 1401.9 99.5,1401.6 99.5,1378.4 99.2 L 1355 98.9 1355 107.4 M 467.9 116.6 C 464.9 121.8,461.2 128.4,459.7 131.1 L 456.9 136 474.5 136 C 488.3 136,492 135.7,491.4 134.8 C 488 128.6,474.4 107,473.9 107 C 473.6 107,470.9 111.3,467.9 116.6 M 100.7 133.8 C 99.2 135.4,99 139.2,99 166.3 C 99 196.8,99 196.9,101.2 198.4 C 103.1 199.8,107.9 200,133.2 200 C 161.7 200,163.1 199.9,165 198 C 166.9 196.1,167 194.7,167 166 C 167 137.3,166.9 135.9,165 134 C 162 131,103.3 130.9,100.7 133.8 M 1355 143.6 L 1355 152.2 1380.2 151.8 C 1407.3 151.5,1409.2 151.1,1411.1 146.3 C 1412.6 142.2,1410.3 138.8,1404.5 136.8 C 1400.4 135.4,1395.5 135.1,1377.2 135 L 1355 135 1355 143.6"/></svg>`;
@@ -467,6 +642,7 @@ canvas{display:block;width:100%;height:260px}
 .vc .ph h4{margin:10px 0 6px;font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase}
 .vc .ht h4{margin:0 0 4px;font-size:10px;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}.ht p{margin:0;font-size:12.5px;line-height:1.45}
 .note.ev{margin:3px 0 0}
+@media (max-width:640px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.phases button{min-width:0}.vt{font-size:11px}.vt td,.vt th{padding:4px 3px}}
 .live{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 .live span{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .live b{display:block;font-size:14px;color:var(--tx);letter-spacing:0;margin-top:2px}`;
@@ -484,7 +660,7 @@ canvas{display:block;width:100%;height:260px}
   <button class="cta" type="button" data-a="go">Ver la orquestación después del match ↓</button>
 </section>
 <section class="links" aria-label="Enlaces de la página de inicio">
-  <h2>13 enlaces · un solo formato Paymexbtc Core</h2>
+  <h2 data-k="ltitle">Enlaces · un solo formato Paymexbtc Core</h2>
   <p>Cada enlace usa la misma estructura del enjambre de 33 agentes. El contenido es el de cada sitio: su flujo, su orquestador foco,
   su hipótesis y su tesis. Son supuestos por validar, no resultados.</p>
   <div class="lgrid" data-k="links"></div>
@@ -492,14 +668,14 @@ canvas{display:block;width:100%;height:260px}
 <section class="swarm" data-k="swarm" aria-label="Orquestación después del match">
  <div class="cols"><div class="main">
   <div class="top"><div><h2><span class="mini" aria-hidden="true">${SIMBOLO}</span>Paymexbtc Core · Orquestación N4</h2>
-    <p>Enjambre de 33 agentes · después del match: proveedor China → tendencia → FX MXN/CNY → SPEI</p></div>
+    <p data-k="tsub">Enjambre de 33 agentes · después del match: proveedor China → tendencia → FX MXN/CNY → SPEI</p></div>
     <div class="stats"><div class="stat"><b class="mono" data-k="sAg">0/33</b><span>Agentes activos</span></div>
     <div class="stat"><b class="mono" data-k="sCx">0</b><span>Conexiones</span></div>
     <div class="stat"><b class="mono" data-k="sSku">0</b><span>SKUs de moda</span></div>
     <div class="stat"><b class="mono" data-k="sExp">$0</b><span>Exposición cubierta</span></div>
     <div class="stat"><b class="mono state" data-k="sSt">● Ejecutando</b><span>Estado</span></div></div></div>
   <div class="grid">
-    <aside class="card"><h3>Escenarios rápidos</h3><div class="scn" data-k="scn"></div><h3>Match (persona moral)</h3><dl data-k="match"></dl></aside>
+    <aside class="card"><h3>Escenarios rápidos</h3><div class="scn" data-k="scn"></div><h3 data-k="mtitle">Match (persona moral)</h3><dl data-k="match"></dl></aside>
     <div class="card"><div class="ctrl">
       <button class="btn on" type="button" data-a="play">Pausar</button><button class="btn" type="button" data-a="step">Paso</button>
       <button class="btn" type="button" data-a="reset">Reiniciar</button>
@@ -568,6 +744,9 @@ canvas{display:block;width:100%;height:260px}
       this.modulo = this.getAttribute("modulo") || "Orquestación N4";
       Object.assign(this, { pos: layout(), edges: buildEdges(), tab: "log", speed: 3, playing: true, visible: true, history: [], run: 0, phase: 0 });
       Object.assign(this, { enlace: enlaceDe(this.sitio), unlocked: false });
+      this.perfil = this.enlace ? PERFILES[this.enlace[0]] : null;
+      this.script = guionDe(this.perfil);
+      this.pasos = this.perfil ? this.perfil.pasos.map((p) => p[2]) : PASOS;
       this.reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       this.renderHero();
       this.renderLinks();
@@ -600,9 +779,9 @@ canvas{display:block;width:100%;height:260px}
     renderHero() {
       this.$("sitio").textContent = this.sitio;
       this.$("modulo").textContent = this.modulo;
-      const key = this.sitio.toLowerCase();
+      const here = this.enlace ? this.enlace[0] : "";
       SOLUCIONES.forEach((s) => {
-        const on = key.includes(s.toLowerCase());
+        const on = s === here;
         this.$("chips").append(el("span", { class: on ? "chip on" : "chip" }, s));
       });
     }
@@ -610,6 +789,9 @@ canvas{display:block;width:100%;height:260px}
     /* ---------- Enlaces de la página de inicio ---------- */
     renderLinks() {
       const here = this.enlace ? this.enlace[0] : "";
+      this.$("ltitle").textContent = `${ENLACES.length} enlaces · un solo formato Paymexbtc Core`;
+      if (this.perfil) this.$("mtitle").textContent = this.perfil.panel[0];
+      if (this.enlace) this.$("tsub").textContent = `Enjambre de 33 agentes · ${this.enlace[0]}: ${this.enlace[1]} · proveedor China → tendencia → FX MXN/CNY → SPEI`;
       this.$("links").replaceChildren(...ENLACES.map(([name, flujo, foco, urls, hip, tesis, metrica]) => {
         const on = name === here;
         const card = el("article", { class: on ? "lk on" : "lk", "aria-label": `Paymexbtc Core · ${name}` });
@@ -678,7 +860,7 @@ canvas{display:block;width:100%;height:260px}
       this.rows2 = PHASES.map((p, i) => {
         const tr = el("tr");
         const what = el("td"); const ev = el("div", { class: "note ev" });
-        what.append(document.createTextNode(PASOS[i]), ev);
+        what.append(document.createTextNode(this.pasos[i]), ev);
         const st = el("td", { class: "mono" });
         tr.append(el("td", { class: "mono" }, String(i + 1).padStart(2, "0")), el("td", {}, p), what, st);
         this.$("vc2").append(tr);
@@ -703,7 +885,7 @@ canvas{display:block;width:100%;height:260px}
         r.last.textContent = this.groupLog[r.key] || "En espera";
       });
       this.rows2.forEach((r, i) => {
-        const done = i < this.phase || (i === this.phase && this.i >= SCRIPT.length);
+        const done = i < this.phase || (i === this.phase && this.i >= this.script.length);
         const cur = i === this.phase && this.i > 0 && !done;
         r.tr.className = cur ? "cur" : "";
         r.st.className = `mono ${done ? "ok" : cur ? "run" : "wait"}`;
@@ -720,7 +902,7 @@ canvas{display:block;width:100%;height:260px}
         return;
       }
       lock.hidden = false; box.hidden = true;
-      const done = Math.round((100 * this.i) / SCRIPT.length);
+      const done = Math.round((100 * this.i) / this.script.length);
       const meter = el("span", { class: "meter" }); meter.append(el("i", { style: `width:${done}%` }));
       lock.replaceChildren(meter, document.createTextNode(`Se abre al terminar la ejecución (${done}% de la corrida).`),
         el("button", { class: "btn", type: "button", "data-a": "thesis" }, "Ver la tesis ahora"));
@@ -870,6 +1052,7 @@ canvas{display:block;width:100%;height:260px}
       Object.values(this.nodeEls).forEach((n) => { n.halo.setAttribute("opacity", 0); n.body.setAttribute("stroke-opacity", 0.55); });
       this.logEl = el("div", { class: "log", role: "log", "aria-live": "off" });
       this.addLog("", `Corrida ${this.run} · escenario ${scn}: orquestación N4 sobre ${this.sitio}.`);
+      if (this.enlace) this.addLog("", `Hipótesis de ${this.enlace[0]}: ${this.enlace[4]}`);
       const s = this.state();
       this.updateStats(s);
       this.showTab(this.tab);
@@ -904,7 +1087,7 @@ canvas{display:block;width:100%;height:260px}
     }
 
     jumpPhase(ph) {
-      const idx = SCRIPT.findIndex((row) => row[0] === ph);
+      const idx = this.script.findIndex((row) => row[0] === ph);
       if (idx < 0) return;
       this.i = idx;
       this.tick();
@@ -913,8 +1096,8 @@ canvas{display:block;width:100%;height:260px}
     tick() {
       this.trends = stepTrends(this.trends, this.scn === "viral");
       this.fx = stepFx(this.fx);
-      if (this.i >= SCRIPT.length) { this.finishRun(); return; }
-      const [ph, a, b, msg] = SCRIPT[this.i];
+      if (this.i >= this.script.length) { this.finishRun(); return; }
+      const [ph, a, b, msg] = this.script[this.i];
       const s = this.state();
       this.i += 1;
       this.t0 += 1;
@@ -1005,8 +1188,9 @@ canvas{display:block;width:100%;height:260px}
     }
 
     renderMatch(s) {
-      const rows = [["Comprador (persona moral)", `Comercializadora ${this.sitio}, S.A. de C.V. (demo)`],
-        ["Proveedor en China", "Shenzhen Lianfa Trading Co., Ltd. (demo)"], ["Artículo en tendencia", s.top.name],
+      const caso = this.perfil ? this.perfil.panel[1] : [["Comprador (persona moral)", `Comercializadora ${this.sitio}, S.A. de C.V. (demo)`],
+        ["Proveedor en China", "Shenzhen Lianfa Trading Co., Ltd. (demo)"]];
+      const rows = [...caso, ["Artículo en tendencia", s.top.name],
         ["Piezas", num(s.qty)], ["Precio unitario CNY", `¥${s.price.toFixed(2)}`],
         ["Tipo de cambio MXN/CNY", s.fxa.last.c.toFixed(4)], ["Total cliente (TC fijo)", mxn(s.total)]];
       this.$("match").replaceChildren(...rows.map(([k, v]) => { const d = el("div"); d.append(el("dt", {}, k), el("dd", {}, v)); return d; }));
