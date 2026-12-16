@@ -793,6 +793,8 @@
 
   const SIMBOLO = `<svg aria-hidden="true" focusable="false" viewBox="0 0 962 1296"><path fill="currentColor" d="M302 3C264 11 235 38 225 76c-3 10-3 10-3 52v42h-64-64l-10 3C45 184 15 213 4 253l-3 10v385c0 417 0 390 6 407 10 32 36 58 68 69 17 5 15 5 84 6h64v27c0 15 0 31 1 37 6 57 54 100 112 100 54 0 99-37 110-91 1-7 1-29 2-151V910h-98-98l-5-3c-7-4-16-14-21-24l-4-9V657c0-241-1-221 7-237 5-10 13-19 23-24 15-7-3-6 235-6h215l6 2c14 6 26 16 31 26l2 5v94 94h110 110V445c0-182 0-177-6-195-11-35-38-63-72-75-15-5-22-5-89-5h-61v-42c0-42 0-42-3-52C720 40 694 14 659 4c-14-4-53-5-69-1-38 8-68 35-78 73-2 9-3 10-3 52v42h-31-32v-42c0-42 0-42-3-52C433 40 407 14 372 4 359 1 317 0 302 3m234 684c-10 3-17 11-19 21-1 4-1 49-1 157v151l3 6c3 6 8 11 15 14l4 2h155 154l6-3c6-3 11-8 14-14l2-5V862 708l-2-5c-3-7-8-11-14-15l-6-3H694c-145 0-153 0-158 2"/></svg>`;
 
+  const LOGOTIPO = `<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1763 249"><path fill-rule="evenodd" fill="#fff" d="M 57.6 0.7 C 47.8 3.2,42 12.6,42 25.9 L 42 32.8 28.2 33.2 C 10.7 33.6,4.9 36.8,1.1 47.9 C -0.4 52.6,-0.5 196.8,1.1 202.5 C 2.5 207.6,10.3 215.4,15 216.3 C 16.8 216.7,23.6 217,30.1 217 L 42 217 42 222.2 C 42 246.1,64.4 257.8,79.8 242 C 84.6 237,85 234.1,85 203.2 L 85 175 66.1 175 L 47.2 175 44.6 171.9 L 42 168.8 42 126.7 C 42 86.6,42.1 84.3,44 81.3 C 47.8 75,47.6 75,93.2 75 C 146.3 75,142 72.8,142 99.7 L 142 118 163 118 L 184 118 184 83.1 L 184 48.2 180.8 43.4 C 174.7 34.5,170.9 33.1,152.8 33 L 141 33 141 24.8 C 141 14.9,139 9.8,133.6 5.3 C 123.3 -3.1,107.8 -0.9,100.5 10 C 97.9 13.9,97.5 15.5,97.2 23.7 L 96.8 33 90.9 33 L 85 33 85 24.8 C 85 13.7,83.8 9.8,79 5.7 C 73.2 0.8,64.9 -1.1,57.6 0.7 M 1665.4 72.5 C 1636 76.5,1618 90.9,1612.6 114.7 C 1603.2 156.4,1633.6 183.3,1690 183.3 C 1717.2 183.2,1737.6 175.3,1752.3 159.1 C 1756.5 154.4,1762 144.7,1762 142.1 C 1762 140.2,1713.5 140.6,1712 142.5 C 1701.5 155.1,1677.7 156.1,1666.4 144.4 C 1650.3 127.8,1662.6 100,1686.1 100 C 1698.2 100,1710.1 104.6,1712.9 110.4 L 1714.3 113.3 1728.4 112.7 C 1736.1 112.3,1746.7 112,1751.8 112 C 1762.7 112,1762.7 112,1757.3 101.8 C 1750.8 89.4,1741.9 81.5,1728 76 C 1716.7 71.4,1685.7 69.7,1665.4 72.5 M 247.7 73.6 C 247.3 74,247 98.3,247 127.7 L 247 181 270 181 L 293 181 293 165.6 L 293 150.2 323.2 149.8 C 356.7 149.3,362.1 148.6,372.8 142.9 C 386.7 135.4,393.8 123.7,394 108.2 C 394.1 91.8,384.4 81.9,362.5 75.9 C 354.8 73.8,352.3 73.6,301.5 73.3 C 272.3 73.1,248.1 73.2,247.7 73.6 M 450.8 76.2 C 449.5 78,447.3 81.3,446 83.5 C 443.9 87,436.5 98.6,425.2 116 C 423.3 119,420.7 123.1,419.5 125 C 417.5 128.2,414 133.7,404.8 148 C 402.8 151,397.4 159.5,392.6 166.8 C 387.9 174.1,384 180.3,384 180.6 C 384 180.8,394.6 180.9,407.6 180.8 L 431.3 180.5 436.3 171.8 L 441.2 163 474.6 163 L 508.1 163 509.1 165.2 C 509.6 166.5,511.8 170.4,513.9 174 L 517.7 180.5 540.9 180.8 C 556.2 180.9,564 180.7,564 180 C 564 179.4,560.6 173.7,556.4 167.2 C 540.7 143,524.3 117.4,519.7 109.8 C 517.7 106.3,511.6 96.8,506.2 88.5 L 496.4 73.5 474.8 73.2 L 453.3 73 450.8 76.2 M 872.4 77.2 C 870.9 79.6,868.5 83.3,867 85.5 C 865.6 87.7,861.8 93.8,858.6 99 C 855.5 104.2,849.8 113.5,846.1 119.5 C 842.3 125.5,836.9 134.3,834.1 139 C 831.3 143.7,828.7 148.1,828.2 148.8 C 827.4 150,827.1 149.7,811.2 124 C 807.6 118.2,803.1 111,801.1 107.8 C 799.1 104.7,796 99.8,794.2 96.8 C 792.5 93.9,788.7 87.9,786 83.5 C 783.2 79.2,781 75.2,781 74.8 C 781 74.4,768.2 74,752.5 74 L 724 74 724 127.5 L 724 181 746.9 181 L 769.7 181 770.3 172.8 C 770.7 168.2,771 156.2,771.1 146 C 771.1 135.8,771.5 125.4,771.8 122.8 L 772.5 118.1 778.5 128.6 C 781.8 134.4,785.2 140.3,786.1 141.8 C 787 143.3,791.2 150.6,795.5 158 C 799.7 165.4,804.6 173.6,806.2 176.3 L 809.2 181 827.3 180.8 L 845.3 180.5 847 177.5 C 848 175.8,854.7 164.2,862 151.5 C 869.3 138.8,876 127.2,876.8 125.5 C 877.7 123.9,879.4 121,880.7 119.1 L 883 115.7 883 148.4 L 883 181 906 181 L 929 181 929 127 L 929 73 902 73 L 875 73 872.4 77.2 M 951 126 L 951 179 1016 179 L 1081 179 1081 166 L 1081 153 1040 153 L 999 153 999 145.5 L 999 138 1031.2 137.8 L 1063.5 137.5 1063.5 127.5 L 1063.5 117.5 1030.8 117.2 L 998 117 998 108.5 L 998 100 1037 100 L 1076.1 100 1075.8 86.8 L 1075.5 73.5 1013.2 73.2 L 951 73 951 126 M 1103.3 73.7 L 1087 74 1094.2 80.8 C 1098.2 84.5,1106 91.8,1111.5 97.1 C 1117 102.4,1126 110.8,1131.5 115.9 C 1137 121,1141.5 125.6,1141.5 126.1 C 1141.5 126.6,1129.7 138.8,1115.2 153.3 C 1100.8 167.8,1089 179.9,1089 180.3 C 1089 180.7,1099.3 181,1111.9 181 L 1134.7 181 1147.5 167.2 C 1154.6 159.7,1161.2 152.6,1162.2 151.5 C 1164 149.6,1164.3 149.8,1179.8 165.3 L 1195.5 181 1218 181 L 1240.5 181 1213.7 154.2 C 1199 139.5,1187 127,1187 126.3 C 1187 125.7,1199.5 113.7,1214.7 99.8 L 1242.4 74.5 1218.5 74.2 L 1194.5 73.9 1179.8 89.2 L 1165 104.5 1149.3 88.8 L 1133.5 73 1126.5 73.2 C 1122.6 73.3,1112.2 73.6,1103.3 73.7 M 1309 126 L 1309 179 1368.4 179 C 1432.9 179,1436.9 178.7,1448.3 173.5 C 1469.9 163.5,1468.2 133.1,1445.7 127.9 C 1440.4 126.6,1438 125,1441.6 125 C 1442.4 125,1445.2 123.6,1447.7 121.9 C 1458.7 114.3,1460.2 96.5,1450.6 86.2 C 1446.6 81.8,1440.2 78.6,1429.4 75.5 L 1420.8 73 1364.9 73 L 1309 73 1309 126 M 1473 86 L 1473 99 1494 99 L 1515 99 1515 139.5 L 1515 180 1538 180 L 1561 180 1561 139.5 L 1561 99 1581.5 99 L 1602 99 1602 86 L 1602 73 1537.5 73 L 1473 73 1473 86 M 544.5 76 C 545.5 77.1,558.8 90,574.1 104.7 L 602 131.4 602 156.2 L 602 181 625 181 L 648 181 648 155.6 L 648 130.3 659.2 119.4 C 665.4 113.4,678.3 100.7,688 91.3 L 705.5 74 679.5 74.1 L 653.5 74.1 639.6 90.1 C 631.9 98.8,625.3 106,625 106 C 624.6 106,618.8 100,612 92.8 C 605.2 85.5,598.4 78.3,597 76.8 L 594.5 74.1 568.6 74 C 542.8 74,542.7 74,544.5 76 M 292.6 99.7 C 292.3 100,292 105.7,292 112.2 L 292 124 309.2 124.2 C 332.8 124.5,336.5 124.3,341 122 C 351.5 116.7,349.9 105.3,338.2 101.7 C 333.3 100.1,293.9 98.4,292.6 99.7 M 1355 107.4 L 1355 116 1375.2 116 C 1386.4 116,1397.2 115.5,1399.3 114.9 C 1407 112.8,1409.4 106.6,1404.4 101.9 C 1401.9 99.5,1401.6 99.5,1378.4 99.2 L 1355 98.9 1355 107.4 M 467.9 116.6 C 464.9 121.8,461.2 128.4,459.7 131.1 L 456.9 136 474.5 136 C 488.3 136,492 135.7,491.4 134.8 C 488 128.6,474.4 107,473.9 107 C 473.6 107,470.9 111.3,467.9 116.6 M 100.7 133.8 C 99.2 135.4,99 139.2,99 166.3 C 99 196.8,99 196.9,101.2 198.4 C 103.1 199.8,107.9 200,133.2 200 C 161.7 200,163.1 199.9,165 198 C 166.9 196.1,167 194.7,167 166 C 167 137.3,166.9 135.9,165 134 C 162 131,103.3 130.9,100.7 133.8 M 1355 143.6 L 1355 152.2 1380.2 151.8 C 1407.3 151.5,1409.2 151.1,1411.1 146.3 C 1412.6 142.2,1410.3 138.8,1404.5 136.8 C 1400.4 135.4,1395.5 135.1,1377.2 135 L 1355 135 1355 143.6"/></svg>`; // logotipo oficial PAYMEX BTC (PayMexTriple/brand/paymex-btc-logotipo-blanco.svg)
+
   const CSS = `
 :host{all:initial;display:block;--bg:#07080d;--panel:#11131c;--panel2:#171a26;--line:#262a3a;--tx:#eceaf4;--mut:#9b98ad;--acc:#a78bfa;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--blue:#60a5fa;
 font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:radial-gradient(70% 60% at 30% 20%,#1b1440 0%,var(--bg) 60%)}
@@ -801,7 +803,7 @@ font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;c
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .wrap{max-width:1480px;margin:0 auto;padding:18px 18px 40px}
 .bar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand .sym{color:#fff;flex:none}.brand .sym svg{height:72px;width:auto;display:block}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}.marks{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.logo svg{height:46px;width:auto;display:block}.brand .x{color:var(--mut);font-size:26px;line-height:1}.brand .kiilo{font-weight:800;letter-spacing:.26em;font-size:30px;color:#fff;line-height:1}
 .brand b{display:block;font-size:22px}.brand span{font-size:12px;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:11px;color:var(--mut);letter-spacing:.04em}
 .chip.demo{border-color:var(--warn);color:var(--warn)}.chip.capa{border-color:var(--acc);color:#fff}
@@ -812,11 +814,18 @@ nav.tabs button[aria-selected=true]{color:#fff;border-color:var(--acc)}nav.tabs 
 .lead h1{font-size:clamp(24px,3vw,38px);line-height:1.15;margin:0 0 8px}.lead p.sub{color:var(--mut);font-size:15px;line-height:1.5;margin:0 0 12px;max-width:640px}
 .ps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.ps div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.4}
 .ps h4,.k{margin:0 0 3px;font-size:10px;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
-.graph{background:#0b0c13;border:1px solid var(--line);border-radius:14px;position:relative}
+.graph{background:#05060a;border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden}
 .graph svg{display:block;width:100%;height:auto}
-.graph .lbl{fill:#cfcbe0;font-size:12px;paint-order:stroke;stroke:#0b0c13;stroke-width:5px;stroke-linejoin:round}.graph .nid{fill:#fff;font-size:11px;font-weight:700;font-family:ui-monospace,monospace}
-.graph line{stroke:#3a3f55;stroke-width:1.5}.graph line.on{stroke:var(--warn);stroke-width:2.5}.graph line.done{stroke:#6d5fb3}
-.graph circle.body{fill:#141622;stroke:#5b5f78;stroke-width:2}.graph g.on circle.body{stroke:var(--warn);fill:#2a2310}.graph g.done circle.body{stroke:var(--ok)}
+.capt{padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:#d9d6e8;min-height:38px;line-height:1.4}.capt b{color:#a78bfa;margin-right:4px}
+.gfoot{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-size:10px;letter-spacing:.12em;color:#7d7a90}
+.zoom{display:flex;gap:4px}.zoom button{background:none;border:1px solid var(--line);color:#cfcbe0;border-radius:6px;width:26px;height:24px;font-size:13px;line-height:1}
+.graph .lbl{fill:#9b98ad;font-size:10.5px;paint-order:stroke;stroke:#05060a;stroke-width:4px;stroke-linejoin:round}.graph .nid{fill:#e8e6f3;font-size:8.5px;font-weight:700;font-family:ui-monospace,monospace}
+.graph line{stroke:#2c3042;stroke-width:1.2}.graph line.ext{stroke:#1e2130;stroke-dasharray:2 4}
+.graph line.on{stroke:#34d399;stroke-width:2;stroke-dasharray:6 5;animation:flow 1s linear infinite}.graph line.done{stroke:#7c6bd6;stroke-width:1.6;stroke-dasharray:none}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.graph circle.halo{fill:none;stroke:none}.graph circle.body{fill:#0c0e16;stroke:#3a3f55;stroke-width:1.6}
+.graph g.core circle.body{stroke:#6d6a85;stroke-width:2}.graph g.ext circle.body{stroke:#262a3a;fill:#08090f}.graph g.ext .nid{fill:#6a6780}.graph g.ext .lbl{fill:#5f5c73}
+.graph g.on circle.body{stroke:#34d399;fill:#0b1f18}.graph g.on circle.halo{stroke:#34d39966;stroke-width:6}.graph g.done circle.body{stroke:#7c6bd6}
 .graph g.sel circle.body{stroke:#fff}.graph g{cursor:pointer}.graph g:focus{outline:none}.graph g:focus-visible circle.body{stroke:#fff;stroke-width:3}
 .detail{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.kv span:nth-child(odd){color:var(--mut)}
@@ -827,20 +836,34 @@ nav.tabs button[aria-selected=true]{color:#fff;border-color:var(--acc)}nav.tabs 
 .status{font-size:13px;color:var(--mut);min-height:20px}
 .audit{margin-top:10px;max-height:180px;overflow:auto;font-size:12px;background:#0b0c13;border:1px solid var(--line);border-radius:10px;padding:8px}
 .audit div{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:2px 0}.audit time{color:var(--mut)}
-.side{display:flex;flex-direction:column;align-items:center;gap:14px}
-.phone{width:min(100%,370px);aspect-ratio:9/18.5;border-radius:46px;background:#000;border:10px solid #1d1f2b;box-shadow:0 30px 80px #000c,0 0 0 2px #333a inset;position:relative;overflow:hidden}
-.phone .notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:110px;height:26px;background:#000;border-radius:16px;z-index:2}
-.scr{position:absolute;inset:0;background:#f6f5fb;color:#141320;display:flex;flex-direction:column;font-size:13px}
-.scr .ah{padding:44px 16px 10px;background:#141320;color:#fff}.scr .ah b{font-size:17px;display:block}.scr .ah span{font-size:11px;color:#b9b5cf}
-.scr .st{display:inline-block;margin-top:6px;font-size:10px;padding:2px 8px;border-radius:99px;background:#2b2450;color:#d9d0ff}
-.scr .body{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-.card2{background:#fff;border:1px solid #e3e0ee;border-radius:12px;padding:9px 11px}.card2 .r{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:2px 0}
-.card2 .r span:first-child{color:#6a6680}.res{border-left:3px solid #7c5cf0;animation:in .35s ease}.res small{display:block;color:#6a6680;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
-.val{border-left-color:#10b981}.gatebox{border:1px solid #f59e0b;background:#fffbeb}.final{background:#141320;color:#fff;border:0}.final small{color:#b9b5cf}
+.side{display:flex;flex-direction:column;align-items:center;gap:12px}.pair{display:flex;gap:22px;align-items:center;justify-content:center;width:100%}
+.stats{display:flex;flex-direction:column;gap:20px;min-width:170px}.stat{border-left:2px solid #2dd4bf;padding:2px 0 2px 14px}
+.stat b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1;color:#fff;font-weight:700}.stat span{display:block;margin-top:5px;font-size:11.5px;color:var(--mut);max-width:180px}
+.phone{flex:none;width:min(100%,340px);aspect-ratio:9/19;border-radius:44px;background:#000;border:9px solid #1b1d27;box-shadow:0 30px 80px #000c,0 0 0 2px #333a inset;position:relative;overflow:hidden}
+.phone .notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:100px;height:24px;background:#000;border-radius:16px;z-index:2}
+.pscr{position:absolute;inset:0;background:#f4f2ec;color:#14131a;display:flex;flex-direction:column;font-size:12px}
+.ptop{display:flex;justify-content:space-between;padding:10px 22px 0;font-size:10.5px;font-weight:700}
+.phead{display:flex;align-items:center;gap:8px;padding:16px 14px 8px}.plogo{width:30px;height:30px;border-radius:8px;background:#0f766e;color:#fff;display:grid;place-items:center;flex:none}.plogo svg{height:18px;width:auto}
+.pname b{display:block;font-size:13px}.pname small{font-size:10px;color:#6b6878}
+.pbody{flex:1;overflow:auto;padding:4px 14px 10px;display:flex;flex-direction:column;gap:8px}
+.pdate{color:#6b6878;font-size:10px}.pbody h5{margin:0;font-size:17px;line-height:1.15}.pbody h5 span{color:#0f766e}
+.pban{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:4px}.pban em{font-style:normal;font-size:9px;background:#ffffff26;border-radius:99px;padding:2px 8px;align-self:flex-start}.pban b{font-size:13.5px;line-height:1.25}
+.pchips{display:flex;flex-wrap:wrap;gap:5px}.pchips span{border:1px solid #d9d5c8;border-radius:99px;padding:3px 9px;font-size:10px;background:#fff}.pchips span.on{background:#14131a;color:#fff;border-color:#14131a}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pcard{background:#fff;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 3px #0000000f}
+.pimg{height:58px;border-radius:10px;position:relative;background:linear-gradient(135deg,#ece7dc,#d9d3c4)}.c1 .pimg{background:linear-gradient(135deg,#dbe4f2,#c3d0e6)}.c2 .pimg{background:linear-gradient(135deg,#f3d9d3,#e7b9ae)}.c3 .pimg{background:linear-gradient(135deg,#e3dcf3,#cbbfea)}
+.pimg em{position:absolute;left:5px;top:5px;font-style:normal;font-size:8.5px;font-weight:700;background:#fff;color:#0f766e;border-radius:99px;padding:1px 6px}
+.heart{position:absolute;right:5px;top:5px;width:22px;height:22px;border-radius:50%;border:0;background:#fff;color:#e11d48;font-size:12px;line-height:1}
+.pcard small{color:#6b6878;font-size:9.5px;margin-top:3px}.pcard b{font-size:11.5px;line-height:1.2}
+.ptabs{display:flex;justify-content:space-around;border-top:1px solid #e2ded3;background:#fff;padding:6px 4px 14px}.ptabs span{display:flex;flex-direction:column;align-items:center;font-size:9px;color:#8a8796;gap:1px}.ptabs span.on{color:#14131a;font-weight:700}.ptabs i{font-style:normal;font-size:14px}
+.run{gap:7px}.prow{display:flex;justify-content:space-between;align-items:center;gap:6px}.ptitle{font-size:15px}.psim{font-size:8.5px;letter-spacing:.08em;color:#6b6878}.pref{font-size:9.5px;color:#4b4858}
+.pprog{height:5px;border-radius:3px;background:#e2ded3;overflow:hidden}.pprog i{display:block;height:100%;background:#16a34a;transition:width .4s}
+.pctl{display:flex;gap:4px}.pctl button{background:none;border:1px solid #d9d5c8;border-radius:6px;font-size:10px;padding:2px 6px;color:#14131a}
+.pstep{border-top:1px solid #e2ded3;border-bottom:1px solid #e2ded3;padding:7px 0;display:flex;flex-direction:column;gap:2px}.pstep b{color:#15803d;font-size:10px}.pstep span{font-size:11.5px}
+.prow.sub b{font-size:11px}.pdocs{display:flex;flex-direction:column;gap:6px;overflow:auto;padding-bottom:6px}
+.pdoc{display:flex;gap:8px;align-items:flex-start;background:#fff;border-radius:10px;padding:7px 8px;border:1px solid #ebe7dc}.pdoc i{font-style:normal;color:#6b6878}.pdoc b{display:block;font-size:11px;line-height:1.25}.pdoc small{font-size:9.5px;color:#15803d}
+.pbtns{display:flex;gap:6px;margin-top:6px}.pdoc.final{background:#14131a;color:#fff;border:0}.pdoc.final small{color:#a7f3d0}
+.res{animation:in .35s ease}.gatebox{border:1px solid #f59e0b;background:#fffbeb}.gatebox small{color:#92400e}.val small{color:#047857}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
-.scr .foot{padding:8px 14px 18px;font-size:10px;color:#6a6680;text-align:center}
-.mets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,370px)}
-.met{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.met b{display:block;font-size:24px}.met span{font-size:11px;color:var(--mut)}
 .sim{font-size:11px;color:var(--warn);text-align:center;width:min(100%,370px)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .card h3{margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#fff}
@@ -865,10 +888,14 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:12px;
 summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}details>*:last-child{margin-bottom:14px}
 .fun{display:flex;flex-direction:column;gap:4px}.fun div{display:grid;grid-template-columns:110px 1fr 60px;gap:8px;align-items:center;font-size:12px}
 .fun i{display:block;height:14px;background:var(--acc);border-radius:4px}
+.tesis h2{font-size:clamp(22px,2.6vw,32px);margin:6px 0 8px}.tlead{font-size:16px;line-height:1.55;color:#d9d6e8;max-width:900px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:14px 0}.tcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tcard h4{margin:0 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}.tcard p{margin:0 0 8px;font-size:14px;line-height:1.5}.tclose{font-family:Georgia,serif;font-size:20px;line-height:1.4;border-left:3px solid #2dd4bf;padding-left:14px;max-width:900px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.muted{color:var(--mut)}.note{font-size:12px;color:var(--mut);line-height:1.45}
+@media (max-width:1180px){.pair{flex-direction:column}.stats{flex-direction:row;flex-wrap:wrap;justify-content:center}.stat{min-width:150px}}
 @media (max-width:960px){.hero,.grid2{grid-template-columns:1fr}.side{order:-1}.grid3{grid-template-columns:1fr 1fr}.ps{grid-template-columns:1fr}}
-@media (max-width:520px){.brand .sym svg{height:52px}.wrap{padding:12px 10px 30px}.grid3{grid-template-columns:1fr}.mets{grid-template-columns:1fr 1fr}.met b{font-size:19px}.phone{border-width:7px;border-radius:36px}}
-@media (prefers-reduced-motion:reduce){.res{animation:none}}`;
+@media (max-width:520px){.logo svg{height:30px}.brand .kiilo{font-size:15px;letter-spacing:.24em}.stat b{font-size:28px}.stats{flex-direction:row;flex-wrap:wrap;gap:12px;min-width:0}.stat{flex:1 1 40%}.pair{flex-direction:column}.wrap{padding:12px 10px 30px}.grid3{grid-template-columns:1fr}.mets{grid-template-columns:1fr 1fr}.met b{font-size:19px}.phone{border-width:7px;border-radius:36px}}
+@media (prefers-reduced-motion:reduce){.res,.graph line.on{animation:none}}`;
 
   const el = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
@@ -909,17 +936,18 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
       this.root.addEventListener("input", (e) => this.onInput(e));
     }
 
-    disconnectedCallback() { clearTimeout(this.timer); }
+    disconnectedCallback() { clearTimeout(this.timer); clearInterval(this.clock); }
 
     build() {
       const v = this.v;
       const wrap = el("div", { class: "wrap" });
-      const sym = el("span", { class: "sym" }); sym.innerHTML = SIMBOLO; // SVG estático propio
+      const logo = el("span", { class: "logo", role: "img", "aria-label": "PAYMEX BTC" }); logo.innerHTML = LOGOTIPO; // SVG estático oficial
       const head = el("div", { class: "bar" },
-        el("div", { class: "brand" }, sym, el("div", {}, el("b", {}, `${v.nombre} · ${v.marca}`), el("span", {}, `${v.id} · ${v.cat} · Orquestación Semántica Recursiva Autoevolutiva Nivel 4`))),
+        el("div", { class: "brand" }, el("div", { class: "marks" }, logo, el("span", { class: "x" }, "×"), el("span", { class: "kiilo" }, "KIILONOVA")),
+          el("div", {}, el("b", {}, `${v.nombre} · ${v.marca}`), el("span", {}, `${v.id} · ${v.cat} · Orquestación Semántica Recursiva Autoevolutiva Nivel 4`))),
         el("div", { class: "chips" }, el("span", { class: "chip capa" }, v.capa), el("span", { class: "chip demo" }, "DEMO · DATOS SIMULADOS"),
           el("span", { class: "chip" }, v.rama === "main" ? "Prototipo publicado" : "Prototipo en rama")));
-      const tabs = [["producto", "Producto"], ["como", "Cómo funciona"], ["eco", "Economía"], ["fundador", "Mapa del fundador"], ["vc", "Mapa VC"], ["evidencia", "Evidencia"]];
+      const tabs = [["producto", "Producto"], ["tesis", "Tesis"], ["como", "Cómo funciona"], ["eco", "Economía"], ["fundador", "Mapa del fundador"], ["vc", "Mapa VC"], ["evidencia", "Evidencia"]];
       if (v.quant) tabs.push(["fondo", "Fondo (concepto)"]);
       const nav = el("nav", { class: "tabs", role: "tablist", "aria-label": "Secciones de la venture" });
       tabs.forEach(([k, t]) => nav.append(el("button", { type: "button", role: "tab", "data-tab": k, class: k === "fondo" ? "fund" : undefined, "aria-selected": String(k === "producto") }, t)));
@@ -931,9 +959,9 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
 
     show(tab) {
       this.tab = tab;
-      clearTimeout(this.timer);
+      clearTimeout(this.timer); clearInterval(this.clock); this.paused = false;
       this.root.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
-      const r = { producto: () => this.vProducto(), como: () => this.vComo(), eco: () => this.vEco(), fundador: () => this.vFundador(), vc: () => this.vVC(), evidencia: () => this.vEvidencia(), fondo: () => this.vFondo() }[tab];
+      const r = { producto: () => this.vProducto(), tesis: () => this.vTesis(), como: () => this.vComo(), eco: () => this.vEco(), fundador: () => this.vFundador(), vc: () => this.vVC(), evidencia: () => this.vEvidencia(), fondo: () => this.vFondo() }[tab];
       this.panel.replaceChildren(r());
     }
 
@@ -942,6 +970,10 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
       if (!b) return;
       const d = b.dataset;
       if (d.tab) this.show(d.tab);
+      else if (d.z !== undefined) this.zoomTo(Number(d.z));
+      else if (d.a === "pause") this.togglePause();
+      else if (d.a === "speed") { this.speed = this.speed === 2 ? 1 : 2; b.textContent = this.speed + "×"; }
+      else if (d.a === "heart") { const on = b.textContent === "♥"; b.textContent = on ? "♡" : "♥"; b.setAttribute("aria-pressed", String(!on)); }
       else if (d.a === "demo") this.startDemo();
       else if (d.a === "vcmap") this.show("vc");
       else if (d.a === "approve") this.approve(true);
@@ -966,62 +998,101 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
       } else if (t.dataset.r) this.renderRonda();
     }
 
-    /* ---------- Producto: red neuronal + teléfono protagonista ---------- */
+    /* ---------- Producto: grafo de agentes + teléfono protagonista (plantillas de video) ---------- */
+    externos() {
+      const v = this.v;
+      const limpia = (t) => t.replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+      const STOP = new Set(["de", "del", "la", "el", "los", "las", "y", "o", "en", "por", "con", "a", "al", "para"]);
+      const corta = (t) => {
+        const w = limpia(t).split(" "); let out = [];
+        for (const x of w) { if ([...out, x].join(" ").length > 22) break; out.push(x); }
+        while (out.length > 1 && STOP.has(out[out.length - 1].toLowerCase())) out.pop();
+        const r = out.join(" ") || limpia(t).slice(0, 22); return r.charAt(0).toUpperCase() + r.slice(1);
+      };
+      const partes = ["Cliente", ...v.integraciones.split(/[,;]/), ...v.datos.split(/[,;]/)].map((x) => x.replace(/[()]/g, " ")).filter((x) => !/^\s*(sin|no|solo)\b|demo|simulad|supuesto|solo|retiene|bajo|tracci|autoriza|demostraci|todo lo dem/i.test(x)).map(corta).filter((x) => x.length > 2);
+      return [...new Set(partes)].slice(0, 8);
+    }
+
+    red() {
+      if (this._red) return this._red;
+      const v = this.v; const n = v.ag.length; const ext = this.externos();
+      const pos = { ORQ: [380, 250], VAL: [560, 440], GATE: [380, 478], AUD: [200, 440] };
+      v.ag.forEach((a, i) => { const ang = Math.PI * (1.05 + (0.9 * i) / Math.max(1, n - 1)); pos["A" + i] = [380 + 230 * Math.cos(ang), 262 + 165 * Math.sin(ang)]; });
+      ext.forEach((x, i) => { const ang = -Math.PI * 0.95 + (Math.PI * 1.9 * i) / Math.max(1, ext.length - 1); const r = i % 2 ? 350 : 330; pos["E" + i] = [380 + r * Math.cos(ang) * 1.0, 250 + 225 * Math.sin(ang)]; });
+      const edges = [];
+      v.ag.forEach((a, i) => { edges.push(["ORQ", "A" + i]); if (i < n - 1) edges.push(["A" + i, "A" + (i + 1)]); });
+      ext.forEach((x, i) => edges.push(["A" + (i % n), "E" + i]));
+      edges.push(["A" + (n - 1), "VAL"], ["VAL", "GATE"], ["GATE", "AUD"], ["ORQ", "AUD"], ["ORQ", "VAL"]);
+      this._red = { pos, edges, ext, nodos: n + ext.length + 4, vinculos: edges.length };
+      return this._red;
+    }
+
     vProducto() {
-      const v = this.v; const c = calc(supuestos(v, "base"));
+      const v = this.v; const c = calc(supuestos(v, "base")); const r = this.red();
+      this.zoom = 1;
       const left = el("div", { class: "lead" },
         el("h1", {}, v.tagline),
         el("div", { class: "ps" }, el("div", {}, el("h4", {}, "Problema"), v.problema), el("div", {}, el("h4", {}, "Solución"), v.solucion)),
-        this.graph(),
-        el("div", { class: "detail", "data-k": "detail" }, el("span", { class: "muted" }, "Toca un nodo para ver función, entrada, salida, permiso y validación.")),
         el("div", { class: "cta" }, el("button", { class: "btn pri", type: "button", "data-a": "demo" }, "EMPEZAR DEMO"),
-          el("button", { class: "btn", type: "button", "data-a": "vcmap" }, "VER MAPA DE INVERSIÓN")),
+          el("button", { class: "btn", type: "button", "data-a": "vcmap" }, "VER MAPA DE INVERSIÓN"),
+          el("button", { class: "btn", type: "button", "data-tab": "tesis" }, "LEER LA TESIS")),
+        el("div", { class: "graph" },
+          el("div", { class: "capt", "data-k": "capt", "aria-live": "polite" }, el("b", { class: "mono" }, "ORQ"), ` Coordinador maestro · listo. Pulsa EMPEZAR DEMO para ver a los ${v.ag.length} agentes trabajar.`),
+          this.graph(),
+          el("div", { class: "gfoot" }, el("span", { class: "mono" }, `${r.nodos} NODOS · ${r.vinculos} VÍNCULOS`),
+            el("span", { class: "zoom" }, el("button", { type: "button", "data-z": "-1", "aria-label": "Alejar" }, "−"), el("button", { type: "button", "data-z": "0", "aria-label": "Centrar" }, "⊙"), el("button", { type: "button", "data-z": "1", "aria-label": "Acercar" }, "+")))),
+        el("div", { class: "detail", "data-k": "detail" }, el("span", { class: "muted" }, "Toca un nodo para ver función, entrada, salida, permiso y validación. Los nodos tenues son sistemas y contrapartes externas (ilustrativos).")),
         el("div", { class: "status", role: "status", "aria-live": "polite", "data-k": "status" }, "Demo con datos sintéticos locales. Ningún agente está en producción."),
         el("div", { class: "audit", "data-k": "audit", "aria-label": "Registro de auditoría" }));
-      const mets = el("div", { class: "mets" },
-        this.met(usd(c.arr12), "ARR objetivo a 12 meses"), this.met(x1(c.ltvCac), "LTV / CAC"),
-        this.met(meses(c.payback), "Payback del CAC"), this.met(pct(c.margen), "Margen bruto"));
-      const side = el("div", { class: "side" }, this.phone(), mets, el("div", { class: "sim" }, SIM + " · escenario base"));
+      const stats = el("div", { class: "stats" },
+        this.stat(String(v.ag.length), "agentes especializados"), this.stat(String(r.nodos), "nodos en la red de la demo"),
+        this.stat(usd(c.arr12).replace(" USD", ""), "ARR objetivo 12 meses · simulación"), this.stat(x1(c.ltvCac), "LTV / CAC · simulación"));
+      const side = el("div", { class: "side" }, el("div", { class: "pair" }, this.phone(), stats), el("div", { class: "sim" }, SIM + " · escenario base"));
       this.step = -1;
       return el("div", { class: "hero" }, left, side);
     }
 
-    met(val, label) { return el("div", { class: "met" }, el("b", { class: "mono" }, val), el("span", {}, label)); }
+    stat(val, label) { return el("div", { class: "stat" }, el("b", {}, val), el("span", {}, label)); }
 
     graph() {
-      const v = this.v; const n = v.ag.length;
-      const svg = sv("svg", { viewBox: "0 0 600 400", role: "img", "aria-label": `Red de ${n} agentes de ${v.nombre} con orquestador, validador, aprobación humana y auditoría` });
-      const pos = { ORQ: [300, 185], VAL: [450, 330], GATE: [300, 360], AUD: [150, 330] };
-      v.ag.forEach((a, i) => { const ang = Math.PI * (1.08 + (0.84 * i) / Math.max(1, n - 1)); pos["A" + i] = [300 + 235 * Math.cos(ang), 190 + 150 * Math.sin(ang)]; });
-      const edges = [];
-      v.ag.forEach((a, i) => { edges.push(["ORQ", "A" + i]); if (i < n - 1) edges.push(["A" + i, "A" + (i + 1)]); });
-      edges.push(["A" + (n - 1), "VAL"], ["VAL", "GATE"], ["GATE", "AUD"], ["ORQ", "AUD"]);
+      const v = this.v; const { pos, edges, ext } = this.red();
+      const svg = sv("svg", { viewBox: "0 0 760 520", role: "img", "aria-label": `Red de ${v.ag.length} agentes de ${v.nombre} con coordinador, validador, aprobación humana, auditoría y sistemas externos` });
+      this.svg = svg;
       this.edgeEls = {};
       const gl = sv("g");
-      edges.forEach(([a, b]) => { const l = sv("line", { x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1] }); this.edgeEls[a + ">" + b] = l; gl.append(l); });
+      edges.forEach(([a, b]) => { const l = sv("line", { x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1], class: b.startsWith("E") ? "ext" : "" }); this.edgeEls[a + ">" + b] = l; gl.append(l); });
       svg.append(gl);
       this.nodeEls = {};
-      const node = (key, label, short, r) => {
+      const node = (key, label, short, r, cls = "") => {
         const [x, y] = pos[key];
-        const g = sv("g", { tabindex: 0, role: "button", "data-node": key, "aria-label": label });
+        const g = sv("g", { tabindex: 0, role: "button", "data-node": key, "aria-label": label, class: cls });
+        g.append(sv("circle", { class: "halo", cx: x, cy: y, r: r + 7 }));
         g.append(sv("circle", { class: "body", cx: x, cy: y, r }));
-        const t = sv("text", { class: "nid", x, y: y + 4, "text-anchor": "middle" }); t.textContent = short; g.append(t);
-        const l = sv("text", { class: "lbl", x, y: y + r + 15, "text-anchor": "middle" }); l.textContent = label; g.append(l);
+        const t = sv("text", { class: "nid", x, y: y + 3.5, "text-anchor": "middle" }); t.textContent = short; g.append(t);
+        const l = sv("text", { class: "lbl", x, y: y + r + 13, "text-anchor": "middle" }); l.textContent = label; g.append(l);
         g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); this.selectNode(key); } });
         svg.append(g); this.nodeEls[key] = g;
       };
-      node("ORQ", "Orquestador", "ORQ", 30);
-      v.ag.forEach((a, i) => node("A" + i, a[0], "A" + (i + 1), 22));
-      node("VAL", "Validador", "VAL", 20); node("GATE", "Aprobación humana", "HUM", 20); node("AUD", "Auditoría", "LOG", 18);
-      return el("div", { class: "graph" }, svg);
+      ext.forEach((x, i) => node("E" + i, x, x.replace(/[^A-Za-zÁÉÍÓÚÑ]/g, "").slice(0, 3).toUpperCase(), 13, "ext"));
+      node("ORQ", "Coordinador maestro", "ORQ", 26, "core");
+      v.ag.forEach((a, i) => node("A" + i, a[0], "AG-" + String(i + 1).padStart(2, "0"), 19));
+      node("VAL", "Validador independiente", "VAL", 17); node("GATE", "Aprobación humana", "HUM", 17); node("AUD", "Auditoría", "LOG", 15);
+      return svg;
+    }
+
+    zoomTo(z) {
+      this.zoom = z === 0 ? 1 : Math.min(2.2, Math.max(0.7, this.zoom * (z > 0 ? 1.25 : 0.8)));
+      const w = 760 / this.zoom; const h = 520 / this.zoom;
+      if (this.svg) this.svg.setAttribute("viewBox", `${(760 - w) / 2} ${(520 - h) / 2} ${w} ${h}`);
     }
 
     nodeInfo(key) {
       const v = this.v;
-      if (key === "ORQ") return ["Orquestador", "Planifica y activa a los agentes en orden", "Solicitud del usuario", "Plan de ejecución", "Solo coordina; no actúa fuera de permisos"];
+      if (key === "ORQ") return ["Coordinador maestro", "Planifica y activa a los agentes en orden", "Solicitud del usuario", "Plan de ejecución", "Solo coordina; no actúa fuera de permisos"];
       if (key === "VAL") return ["Validador independiente", v.validador, "Salidas de los agentes", "Aprobado o devuelto", "Lectura"];
       if (key === "GATE") return ["Aprobación humana", v.gate, "Resultado validado", "Decisión humana registrada", "Solo una persona autoriza"];
       if (key === "AUD") return ["Auditoría", "Registra cada paso con hora", "Eventos", "Bitácora descargable", "Escritura en bitácora"];
+      if (key.startsWith("E")) { const x = this.red().ext[Number(key.slice(1))]; return [x, "Sistema o contraparte externa (ilustrativo)", "Consulta de un agente", "Dato de lectura", "Sin conexión real en la demo; requiere autorización y contrato"]; }
       const a = v.ag[Number(key.slice(1))];
       return [a[0], a[1], a[2], a[3], a[4]];
     }
@@ -1030,26 +1101,78 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
       Object.entries(this.nodeEls || {}).forEach(([k, g]) => g.classList.toggle("sel", k === key));
       const [nombre, func, ent, sal, perm] = this.nodeInfo(key);
       const box = this.root.querySelector("[data-k=detail]");
-      if (box) box.replaceChildren(el("b", {}, nombre), kvList([["Función", func], ["Entrada", ent], ["Salida", sal], ["Permiso", perm], ["Validación", this.v.validador], ["Estado", "Activo en demo con datos sintéticos · no en producción"]]));
+      if (box) box.replaceChildren(el("b", {}, nombre), kvList([["Función", func], ["Entrada", ent], ["Salida", sal], ["Permiso", perm], ["Validación", this.v.validador], ["Estado", key.startsWith("E") ? "Ilustrativo · sin integración" : "Activo en demo con datos sintéticos · no en producción"]]));
     }
 
+    /* Teléfono: pantalla de inicio (catálogo) y pantalla de operación en curso (expediente). */
     phone() {
       const v = this.v;
-      this.scr = el("div", { class: "body", "data-k": "pbody" });
-      const campos = el("div", { class: "card2" }); v.phone.campos.forEach(([k, val]) => campos.append(el("div", { class: "r" }, el("span", {}, k), el("b", {}, val))));
-      this.scr.append(campos);
-      this.pst = el("span", { class: "st" }, "Listo para empezar");
-      return el("div", { class: "phone", role: "img", "aria-label": `Pantalla de ${v.phone.app}` }, el("div", { class: "notch" }),
-        el("div", { class: "scr" }, el("div", { class: "ah" }, el("b", {}, v.phone.app), el("span", {}, v.marca), el("br"), this.pst), this.scr, el("div", { class: "foot" }, "DEMO · datos sintéticos")));
+      this.scr = el("div", { class: "pscr" });
+      this.phoneEl = el("div", { class: "phone", role: "region", "aria-label": `Pantalla de ${v.phone.app}` }, el("div", { class: "notch" }), this.scr);
+      this.homeScreen();
+      return this.phoneEl;
+    }
+
+    pbar(left, tabs, active) {
+      const logo = el("span", { class: "plogo" }); logo.innerHTML = SIMBOLO;
+      const top = el("div", { class: "ptop" }, el("span", { class: "mono" }, "9:41"), el("span", { class: "mono" }, "●●● ▮"));
+      const head = el("div", { class: "phead" }, logo, el("div", { class: "pname" }, ...left));
+      const nav = el("div", { class: "ptabs" }, ...tabs.map((t, i) => el("span", { class: i === active ? "on" : "" }, el("i", {}, ["⌂", "◎", "▤", "◇"][i]), t)));
+      return { top, head, nav };
+    }
+
+    homeScreen() {
+      const v = this.v;
+      const { top, head, nav } = this.pbar([el("b", {}, v.phone.app), el("small", {}, "⌖ " + v.geo.split(/[;→]/)[0].trim())], ["Inicio", "Agentes", "Expediente", "Cuenta"], 0);
+      const chips = el("div", { class: "pchips" }, el("span", { class: "on" }, "Todo"), ...v.ag.slice(0, 4).map((a) => el("span", {}, a[0])));
+      const cards = el("div", { class: "pcards" }, ...v.phone.campos.map(([k, val], i) => el("div", { class: "pcard c" + i },
+        el("div", { class: "pimg" }, el("em", {}, "DEMO"), el("button", { type: "button", class: "heart", "aria-label": "Guardar " + k, "data-a": "heart" }, "♡")),
+        el("small", {}, k), el("b", {}, val))));
+      const body = el("div", { class: "pbody" },
+        el("small", { class: "pdate" }, "Hoy · demo con datos sintéticos"),
+        el("h5", {}, "Lo que resuelve ", el("span", {}, v.nombre)),
+        el("div", { class: "pban" }, el("em", {}, v.marca), el("b", {}, v.tagline)),
+        chips, cards);
+      this.scr.replaceChildren(top, head, body, nav);
+    }
+
+    runScreen() {
+      const v = this.v;
+      const { top, head, nav } = this.pbar([el("b", {}, "PAY MEX × KIILONOVA"), el("small", {}, v.phone.app)], ["Mi operación", "Agentes", "Mi empresa", "Aprobar"], 1);
+      this.pDocs = el("div", { class: "pdocs", "data-k": "pbody" });
+      this.pStep = el("div", { class: "pstep" }, el("b", { class: "mono" }, "ORQ · Coordinador maestro"), el("span", {}, "Preparando el plan de ejecución…"));
+      this.pPct = el("span", { class: "mono" }, "0%"); this.pBar = el("i", { style: "width:0%" }); this.pClock = el("span", { class: "mono" }, "00:00");
+      this.pCount = el("span", { class: "mono" }, `0/${v.ag.length}`);
+      this.pst = el("span", { class: "psim" }, "SIMULACIÓN");
+      const body = el("div", { class: "pbody run" },
+        el("div", { class: "prow" }, el("b", { class: "ptitle" }, "Operación en curso"), this.pst),
+        el("small", { class: "mono pref" }, `${v.phone.campos[0][0]}: ${v.phone.campos[0][1]}`),
+        el("div", { class: "pprog" }, this.pBar), el("div", { class: "prow" }, this.pClock,
+          el("span", { class: "pctl" }, el("button", { type: "button", "data-a": "pause", "aria-label": "Pausar o seguir" }, "❚❚"), el("button", { type: "button", "data-a": "demo", "aria-label": "Reiniciar demo" }, "↻"),
+            el("button", { type: "button", "data-a": "speed", "aria-label": "Velocidad" }, this.speed === 2 ? "2×" : "1×")), this.pPct),
+        this.pStep, el("div", { class: "prow sub" }, el("b", {}, "Documentos del expediente"), this.pCount), this.pDocs);
+      this.scr.replaceChildren(top, head, body, nav);
+    }
+
+    setStep(code, name, text, pct) {
+      this.pStep.replaceChildren(el("b", { class: "mono" }, `${code} · ${name}`), el("span", {}, text));
+      this.pBar.style.width = pct + "%"; this.pPct.textContent = Math.round(pct) + "%";
+      const cap = this.root.querySelector("[data-k=capt]"); if (cap) cap.replaceChildren(el("b", { class: "mono" }, code), ` ${name} · ${text}`);
+    }
+
+    doc(title, who, cls = "") {
+      this.pDocs.append(el("div", { class: "pdoc res " + cls }, el("i", { "aria-hidden": "true" }, "▤"), el("div", {}, el("b", {}, title), el("small", {}, "✓ Adjunto al expediente · " + who))));
+      this.pDocs.scrollTop = this.pDocs.scrollHeight;
     }
 
     /* ---------- Demo coordinada de agentes ---------- */
     startDemo() {
-      clearTimeout(this.timer);
-      if (this.tab !== "producto") this.show("producto");
-      this.panel.replaceChildren(this.vProducto());
-      this.step = 0; this.t0 = 0; this.events = [];
+      clearTimeout(this.timer); clearInterval(this.clock);
+      this.show("producto");
+      this.step = 0; this.events = []; this.paused = false; this.secs = 0; this.speed = this.speed || 1;
       this.root.querySelector("[data-a=demo]").disabled = true;
+      this.runScreen();
+      this.clock = setInterval(() => { if (!this.paused && this.step >= 0 && this.pClock) { this.secs += 1; this.pClock.textContent = `${String(Math.floor(this.secs / 60)).padStart(2, "0")}:${String(this.secs % 60).padStart(2, "0")}`; } }, 1000);
       this.log("Estado inicial en el teléfono.");
       this.next();
     }
@@ -1064,38 +1187,44 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
 
     mark(key, cls) { const g = this.nodeEls[key]; if (g) { g.classList.remove("on", "done"); if (cls) g.classList.add(cls); } }
     edge(a, b, cls) { const l = this.edgeEls[a + ">" + b]; if (l) { l.classList.remove("on", "done"); if (cls) l.classList.add(cls); } }
-    add(cardCls, small, text) { this.scr.append(el("div", { class: "card2 res " + cardCls }, el("small", {}, small), text)); this.scr.scrollTop = this.scr.scrollHeight; }
 
     next() {
-      const v = this.v; const n = v.ag.length; const s = this.step;
-      const wait = this.reduced ? 250 : 1100;
-      if (s === 0) { this.mark("ORQ", "on"); this.pst.textContent = "Orquestador planificando"; this.log("Orquestador activo: plan de " + n + " agentes."); }
+      if (this.paused) return;
+      const v = this.v; const n = v.ag.length; const s = this.step; const tot = n + 3;
+      const wait = this.reduced ? 250 : 1200 / (this.speed || 1);
+      if (s === 0) { this.mark("ORQ", "on"); this.setStep("ORQ", "Coordinador maestro", `Plan de ${n} agentes con validación y aprobación humana.`, 3); this.log("Coordinador activo: plan de " + n + " agentes."); }
       else if (s >= 1 && s <= n) {
-        const i = s - 1; const prev = i === 0 ? "ORQ" : "A" + (i - 1);
-        if (i > 0) { this.mark(prev, "done"); this.edge(prev, "A" + i, "on"); }
+        const i = s - 1; const code = "AG-" + String(i + 1).padStart(2, "0");
+        if (i > 0) { this.mark("A" + (i - 1), "done"); this.edge("A" + (i - 1), "A" + i, "on"); this.edge("ORQ", "A" + (i - 1), "done"); }
         this.edge("ORQ", "A" + i, "on"); this.mark("A" + i, "on");
-        if (i > 0) this.edge("A" + (i - 1), "A" + i, "on");
-        this.pst.textContent = v.ag[i][0] + " trabajando";
-        this.add("", `${v.ag[i][0]} · ${v.ag[i][4]}`, v.ag[i][3]);
-        this.log(`${v.ag[i][0]}: ${v.ag[i][1].toLowerCase()} → ${v.ag[i][3]}`);
+        this.red().ext.forEach((x, k) => { if (k % n === i) { this.edge("A" + i, "E" + k, "on"); this.mark("E" + k, "on"); } });
+        this.setStep(code, v.ag[i][0], v.ag[i][3], (100 * s) / tot);
+        this.doc(v.ag[i][3], `${code} ${v.ag[i][0]}`);
+        this.pCount.textContent = `${i + 1}/${n}`;
+        this.log(`${code} ${v.ag[i][0]}: ${v.ag[i][1].toLowerCase()} → ${v.ag[i][3]}`);
       } else if (s === n + 1) {
-        this.mark("A" + (n - 1), "done"); this.mark("ORQ", "done"); this.edge("A" + (n - 1), "VAL", "on"); this.mark("VAL", "on");
-        this.pst.textContent = "Validación independiente";
-        this.add("val", "Validador independiente", "OK · " + v.validador);
+        this.mark("A" + (n - 1), "done"); this.mark("ORQ", "done"); this.edge("ORQ", "A" + (n - 1), "done"); this.edge("A" + (n - 1), "VAL", "on"); this.mark("VAL", "on");
+        this.red().ext.forEach((x, k) => this.mark("E" + k, "done"));
+        this.setStep("VAL", "Validador independiente", "OK · " + v.validador, (100 * s) / tot);
+        this.doc("Validación: " + v.validador, "VAL Validador", "val");
         this.log("Validador independiente: " + v.validador + ".");
       } else if (s === n + 2) {
         this.mark("VAL", "done"); this.edge("VAL", "GATE", "on"); this.mark("GATE", "on");
-        this.pst.textContent = "Esperando aprobación humana";
-        const box = el("div", { class: "card2 res gatebox" }, el("small", {}, "Aprobación humana requerida"), v.gate,
-          el("div", { style: "display:flex;gap:6px;margin-top:8px" }, el("button", { class: "btn sm ok", type: "button", "data-a": "approve" }, "Aprobar"), el("button", { class: "btn sm", type: "button", "data-a": "reject" }, "Rechazar")));
-        this.scr.append(box); this.scr.scrollTop = this.scr.scrollHeight;
+        this.setStep("HUM", "Aprobación humana", v.gate, (100 * s) / tot);
+        this.pst.textContent = "ESPERA APROBACIÓN";
+        this.pDocs.append(el("div", { class: "pdoc res gatebox" }, el("i", { "aria-hidden": "true" }, "✋"), el("div", {}, el("b", {}, "Aprobación humana requerida"), el("small", {}, v.gate),
+          el("div", { class: "pbtns" }, el("button", { class: "btn sm ok", type: "button", "data-a": "approve" }, "Aprobar"), el("button", { class: "btn sm", type: "button", "data-a": "reject" }, "Rechazar")))));
+        this.pDocs.scrollTop = this.pDocs.scrollHeight;
         this.log("Aprobación humana requerida: " + v.gate + ".");
         return; // espera a la persona
       } else if (s === n + 3) {
         this.mark("GATE", "done"); this.edge("GATE", "AUD", "on"); this.edge("ORQ", "AUD", "done"); this.mark("AUD", "done");
+        clearInterval(this.clock);
         const c = calc(this.s);
-        this.pst.textContent = "Resultado final";
-        this.scr.append(el("div", { class: "card2 res final" }, el("small", {}, "Resultado"), v.phone.final));
+        this.setStep("LOG", "Auditoría", "Resultado registrado con bitácora completa.", 100);
+        this.pst.textContent = "COMPLETADO · SIMULACIÓN";
+        this.pDocs.append(el("div", { class: "pdoc res final" }, el("i", { "aria-hidden": "true" }, "★"), el("div", {}, el("b", {}, v.phone.final), el("small", {}, "Resultado final · DEMO"))));
+        this.pDocs.scrollTop = this.pDocs.scrollHeight;
         this.log("Resultado final registrado en auditoría.");
         const st = this.root.querySelector("[data-k=status]");
         st.replaceChildren(document.createTextNode(`Impacto económico potencial (${SIM}): ${usd(c.arr12)} ARR objetivo a 12 meses con ${this.s.c12} cuentas. `),
@@ -1108,10 +1237,19 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
       this.timer = setTimeout(() => this.next(), wait);
     }
 
+    togglePause() {
+      if (this.step < 0) return;
+      this.paused = !this.paused;
+      this.log(this.paused ? "Demo en pausa." : "Demo reanudada.");
+      if (!this.paused && !this.root.querySelector("[data-a=approve]:not([disabled])") && !this.root.querySelector(".pdoc.final")) this.next();
+    }
+
     approve(ok) {
       this.root.querySelectorAll("[data-a=approve],[data-a=reject]").forEach((b) => { b.disabled = true; });
       if (!ok) {
-        this.mark("GATE", "done"); this.pst.textContent = "Rechazado por la persona";
+        clearInterval(this.clock);
+        this.mark("GATE", "done"); this.pst.textContent = "RECHAZADO";
+        this.setStep("HUM", "Aprobación humana", "Rechazado: no se ejecuta ninguna acción.", 100);
         this.log("Aprobación humana: RECHAZADO. No se ejecuta ninguna acción.");
         const st = this.root.querySelector("[data-k=status]");
         st.append(" ", el("button", { class: "btn sm", type: "button", "data-a": "reset" }, "Reiniciar"));
@@ -1119,6 +1257,34 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
       }
       this.log("Aprobación humana: APROBADO.");
       this.step += 1; this.next();
+    }
+
+    /* ---------- Tesis: narrativa directa de operador, sin adornos ---------- */
+    vTesis() {
+      const v = this.v; const s = supuestos(v, "base"); const c = calc(s); const m = vcMap(v); const rs = riesgos(v);
+      const nx = this.hitos.find((h) => h.estado === "SIGUIENTE");
+      const n = v.ag.length;
+      const lc = (x) => { const w = x.split(" ")[0]; return w.length > 1 && !/[A-Z]/.test(w.slice(1)) ? x.charAt(0).toLowerCase() + x.slice(1) : x; }; // respeta siglas (CFO, ICP)
+      const capa = {
+        "PAY MEX": `PAY MEX entra por el workflow que duele, no por la plataforma: ${lc(v.cat)}. El cliente no compra "IA"; compra que ${lc(v.comprador)} deje de perder tiempo y dinero en esto.`,
+        KIILONOVA: `Esta venture es la capa KIILONOVA en estado puro: comprensión semántica, calidad de datos, orquestación y gobierno. PAY MEX la lleva al cliente por un workflow concreto.`,
+        BITINVESTMENT: `BITINVESTMENT evalúa esta tecnología por separado del capital. Primero se vende como software de research y riesgo; la idea de fondo, si llega, es otra decisión con otro vehículo.`,
+      }[v.capa];
+      const sec = (t, ...p) => el("div", { class: "tcard" }, el("h4", {}, t), ...p.map((x) => el("p", {}, x)));
+      return el("div", { class: "tesis" },
+        el("div", { class: "banner" }, "Narrativa de inversión. Todas las cifras son supuestos o simulaciones; no hay clientes, ARR, alianzas ni rendimientos verificados."),
+        el("h2", {}, `${v.nombre}: la tesis, sin adornos`),
+        el("p", { class: "tlead" }, `La pregunta no es si ${v.nombre} es una buena idea. Las buenas ideas abundan. La pregunta es si podemos hacer que ${lc(v.comprador)} pague, vuelva y lo recomiende. Esto es lo que sabemos, lo que no sabemos y lo que haríamos con el dinero.`),
+        el("div", { class: "tgrid" },
+          sec("Lo difícil", v.problema, `Hoy se resuelve con: ${v.alternativas}. Funciona hasta que crece el volumen, y entonces nadie es dueño del error.`),
+          sec("Lo que construimos", v.solucion, `Un coordinador reparte el trabajo entre ${n} agentes (${v.ag.map((a) => a[0]).join(", ")}). Un validador independiente revisa (${lc(v.validador)}) y una persona aprueba (${lc(v.gate)}). Nada se ejecuta sin rastro.`),
+          sec("Por qué PAY MEX × KIILONOVA", capa, "KIILONOVA pone la misma capa de inteligencia en las 22 experiencias: interpretar, orquestar, validar y auditar. La tesis es que esa capa compartida baja el costo de cada producto nuevo; está por demostrarse con clientes."),
+          sec("La verdad incómoda", `Hoy no hay clientes pagadores ni ARR verificado. ${v.rama === "main" ? "Es un prototipo publicado" : "Es un prototipo que vive en una rama"} con datos sintéticos.`, `Lo que lo puede matar: ${rs.slice(0, 2).map((r) => lc(r[0])).join("; ")}.`),
+          sec("Qué haríamos con el dinero", `Una ronda hipotética de ${usd(m.F.ronda)} compra tres cosas: ${lc(m.F.hitos.join("; "))}.`, `Si esos hitos no llegan, no hay siguiente tramo. Sin capital: ${lc(m.F.sinCapital)}`),
+          sec("Cómo sabremos que funciona", `${v.fm.retencion}. Métricas que importan: ${v.fm.metricas.join(", ")}.`, `En el escenario base simulado: ${usd(s.arpa)} al mes por cuenta, LTV/CAC ${x1(c.ltvCac)}, payback ${meses(c.payback)}. Son supuestos para discutir, no resultados.`),
+          sec("Para el comprador estratégico", `Tipos de comprador: ${m.G[0][1]}.`, "Lo que compraría hoy es tecnología y equipo, no clientes. No hay oferta ni proceso de venta; PAY MEX y KIILONOVA no están en venta.")),
+        el("p", { class: "tclose" }, `No te pedimos que creas en ${v.nombre}. Te pedimos que financies el hito que lo prueba: el primer contrato de ${lc(v.fm.ingresos)} con ${lc(v.comprador)}, y la prueba de que vuelve (${lc(v.fm.retencion)}). Primer paso: ${nx ? lc(nx.titulo) : "hablar con el cliente"}.`),
+        el("div", { class: "cta" }, el("button", { class: "btn pri", type: "button", "data-a": "demo" }, "EMPEZAR DEMO"), el("button", { class: "btn", type: "button", "data-a": "vcmap" }, "VER MAPA DE INVERSIÓN")));
     }
 
     download() {

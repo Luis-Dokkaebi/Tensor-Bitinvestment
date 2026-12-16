@@ -8,7 +8,9 @@ Experiencia de venture para inversionistas y fundadores, agregada **arriba** de 
 
 ## Qué muestra
 
-- **Producto:** propuesta de valor, red neuronal interactiva (orquestador, agentes, validador independiente, aprobación humana y auditoría) y teléfono protagonista con 4 métricas.
+- **Encabezado:** logotipo oficial PAYMEX BTC (`PayMexTriple/brand/paymex-btc-logotipo-blanco.svg`) junto a la marca nominativa KIILONOVA (no hay logotipo oficial de KIILONOVA en los repositorios; se sustituye cuando exista).
+- **Producto (diseño de los videos de referencia):** grafo oscuro con coordinador maestro, agentes AG-xx, validador, aprobación humana, auditoría y sistemas externos tenues; leyenda del paso activo arriba, contador de nodos/vínculos y zoom. Teléfono con pantalla de inicio (banner, chips y tarjetas) y pantalla de operación en curso (progreso, reloj, controles y documentos del expediente con ✓). Columna de cifras grandes: agentes, nodos, ARR objetivo y LTV/CAC (estas dos, simuladas).
+- **Tesis:** narrativa directa de operador que vende PAY MEX × KIILONOVA para esta venture: lo difícil, lo que construimos, por qué PAY MEX × KIILONOVA, la verdad incómoda, qué haríamos con el dinero, cómo sabremos que funciona y la lectura para un comprador estratégico.
 - **EMPEZAR DEMO:** el orquestador activa a los agentes en secuencia; cada salida aparece en el teléfono; el validador revisa; una persona aprueba o rechaza; se muestra el resultado, el impacto económico simulado y se puede reiniciar o descargar un resumen.
 - **Economía:** escenarios conservador / base / favorable editables (ARPA, CAC, margen, cancelación, conversiones, cuentas), fórmulas, límites y sensibilidad de LTV/CAC. *ARR verificado: no verificado.*
 - **Mapa del fundador:** 20 hitos con estado (COMPLETADO, EN PROGRESO, SIGUIENTE, OBJETIVO, BLOQUEADO), evidencia, responsable, métrica, costo, riesgo y siguiente acción; barra de progreso que cuenta solo hitos con evidencia; 12 preguntas del fundador.
