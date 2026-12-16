@@ -891,11 +891,27 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
 .tesis h2{font-size:clamp(22px,2.6vw,32px);margin:6px 0 8px}.tlead{font-size:16px;line-height:1.55;color:#d9d6e8;max-width:900px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:14px 0}.tcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .tcard h4{margin:0 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}.tcard p{margin:0 0 8px;font-size:14px;line-height:1.5}.tclose{font-family:Georgia,serif;font-size:20px;line-height:1.4;border-left:3px solid #2dd4bf;padding-left:14px;max-width:900px}
+.plano{margin-top:34px}.bom{margin-top:14px;background:#0c1f33;border:1px solid #1f3d60;border-radius:14px;padding:14px 16px}.bom h3{margin:4px 0 6px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#e7f1ff}.bom td:first-child{font-family:ui-monospace,monospace;color:#7dd3fc;white-space:nowrap}.pasos{margin:6px 0 0;padding-left:22px;font-size:13.5px;line-height:1.55;color:#d8e6f5}.pasos li{margin-bottom:4px}.planohead h2{margin:4px 0 4px;font-size:clamp(20px,2.2vw,28px)}.planohead .note{margin:0 0 12px;max-width:900px}
+.cadwrap{border:1px solid #1f3d60;border-radius:14px;overflow:hidden;background:#0c1f33;box-shadow:0 20px 60px #0008}
+.cadbar{background:#18212d;border-bottom:1px solid #2a3a4f;font-size:11px;color:#c9d6e6}
+.cadtabs{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:6px 12px;border-bottom:1px solid #243246}.cadtabs span.on{color:#fff;border-bottom:2px solid #38bdf8;padding-bottom:2px}
+.cadfile{margin-left:auto;color:#8aa2bd;font-size:10.5px}
+.cadtools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:6px 12px}.tool{display:flex;align-items:center;gap:5px;color:#9fb3c8}.tool i{width:14px;height:14px;border:1px solid #5b7da3;border-radius:3px;background:#22344a}
+.layer{color:#facc15;margin-left:auto;font-size:10.5px}.cadbar .btn{padding:3px 9px;font-size:11px;border-color:#33506f;color:#c9d6e6}
+svg.cad{display:block;width:100%;height:auto;background:#0d2238;cursor:crosshair}
+.cad .dr{fill:none;stroke:#cfe3ff;stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;stroke-linejoin:round}.cad .dr.axis{stroke:#5b8fc7;stroke-width:.7}.cad .dr.hatch{stroke:#7aa6d6;stroke-width:.6}
+.cad.go .dr{animation:draw 1.8s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.cad .tx{fill:#a9c8ea;font:8.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;opacity:0}.cad .tx.h{fill:#e7f1ff;font-size:10px;font-weight:700}.cad .tx.b{fill:#e7f1ff;font-weight:700}.cad .tx.k{fill:#6f95bd;font-size:7.5px}.cad .tx.s{font-size:8px}
+.cad.go .tx{animation:fade .5s ease forwards}@keyframes fade{to{opacity:1}}
+.cad .pen{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:.045 .955;stroke-dashoffset:1;opacity:0}.cad.go .pen{opacity:1;animation:pen 3.4s linear infinite}@keyframes pen{to{stroke-dashoffset:0}}
+.cad .pen.c0{stroke:#ff5fa2}.cad .pen.c1{stroke:#4ade80}.cad .pen.c2{stroke:#38bdf8}.cad .pen.c3{stroke:#facc15}
+.cadstatus{display:flex;flex-wrap:wrap;gap:6px 22px;padding:6px 12px;background:#121b26;border-top:1px solid #243246;color:#7f97b2;font-size:10px}
+@media (max-width:640px){.cadfile,.layer{margin-left:0}.tool{font-size:0;gap:0}.tool i{width:16px;height:16px}}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.muted{color:var(--mut)}.note{font-size:12px;color:var(--mut);line-height:1.45}
 @media (max-width:1180px){.pair{flex-direction:column}.stats{flex-direction:row;flex-wrap:wrap;justify-content:center}.stat{min-width:150px}}
 @media (max-width:960px){.hero,.grid2{grid-template-columns:1fr}.side{order:-1}.grid3{grid-template-columns:1fr 1fr}.ps{grid-template-columns:1fr}}
 @media (max-width:520px){.logo svg{height:30px}.brand .kiilo{font-size:15px;letter-spacing:.24em}.stat b{font-size:28px}.stats{flex-direction:row;flex-wrap:wrap;gap:12px;min-width:0}.stat{flex:1 1 40%}.pair{flex-direction:column}.wrap{padding:12px 10px 30px}.grid3{grid-template-columns:1fr}.mets{grid-template-columns:1fr 1fr}.met b{font-size:19px}.phone{border-width:7px;border-radius:36px}}
-@media (prefers-reduced-motion:reduce){.res,.graph line.on{animation:none}}`;
+@media (prefers-reduced-motion:reduce){.res,.graph line.on{animation:none}.cad .dr,.cad.go .dr{animation:none;stroke-dashoffset:0}.cad .tx,.cad.go .tx{animation:none;opacity:1}.cad .pen{display:none}}`;
 
   const el = (tag, attrs = {}, ...kids) => {
     const n = document.createElement(tag);
@@ -916,6 +932,7 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
     t.append(el("thead", {}, hr), tb); return el("div", { class: "tw" }, t);
   };
   const SIM = "SIMULACIÓN — no representa resultados reales";
+  const lcFirst = (x) => { const w = String(x).split(" ")[0]; return w.length > 1 && !/[A-Z]/.test(w.slice(1)) ? x.charAt(0).toLowerCase() + x.slice(1) : x; }; // respeta siglas (RFQ, CFO)
 
   class VentureN4 extends HTMLElement {
     connectedCallback() {
@@ -972,6 +989,7 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
       if (d.tab) this.show(d.tab);
       else if (d.z !== undefined) this.zoomTo(Number(d.z));
       else if (d.a === "pause") this.togglePause();
+      else if (d.a === "redraw") { if (this.redraw) this.redraw(); }
       else if (d.a === "speed") { this.speed = this.speed === 2 ? 1 : 2; b.textContent = this.speed + "×"; }
       else if (d.a === "heart") { const on = b.textContent === "♥"; b.textContent = on ? "♡" : "♥"; b.setAttribute("aria-pressed", String(!on)); }
       else if (d.a === "demo") this.startDemo();
@@ -1049,7 +1067,7 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
         this.stat(usd(c.arr12).replace(" USD", ""), "ARR objetivo 12 meses · simulación"), this.stat(x1(c.ltvCac), "LTV / CAC · simulación"));
       const side = el("div", { class: "side" }, el("div", { class: "pair" }, this.phone(), stats), el("div", { class: "sim" }, SIM + " · escenario base"));
       this.step = -1;
-      return el("div", { class: "hero" }, left, side);
+      return el("div", {}, el("div", { class: "hero" }, left, side), this.plano());
     }
 
     stat(val, label) { return el("div", { class: "stat" }, el("b", {}, val), el("span", {}, label)); }
@@ -1285,6 +1303,130 @@ summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:14px}details[ope
           sec("Para el comprador estratégico", `Tipos de comprador: ${m.G[0][1]}.`, "Lo que compraría hoy es tecnología y equipo, no clientes. No hay oferta ni proceso de venta; PAY MEX y KIILONOVA no están en venta.")),
         el("p", { class: "tclose" }, `No te pedimos que creas en ${v.nombre}. Te pedimos que financies el hito que lo prueba: el primer contrato de ${lc(v.fm.ingresos)} con ${lc(v.comprador)}, y la prueba de que vuelve (${lc(v.fm.retencion)}). Primer paso: ${nx ? lc(nx.titulo) : "hablar con el cliente"}.`),
         el("div", { class: "cta" }, el("button", { class: "btn pri", type: "button", "data-a": "demo" }, "EMPEZAR DEMO"), el("button", { class: "btn", type: "button", "data-a": "vcmap" }, "VER MAPA DE INVERSIÓN")));
+    }
+
+    /* ---------- Hoja 2: plano de arquitectura estilo CAD, dibujado en vivo ---------- */
+    plano() {
+      const v = this.v; const n = v.ag.length; const uid = "g" + v.id;
+      const svg = sv("svg", { viewBox: "0 0 1200 640", role: "img", class: "cad", "aria-label": `Plano de arquitectura de ${v.nombre}: flujo de ${n} agentes, coordinador maestro, validador, expediente y cadena de control. Dibujo ilustrativo.` });
+      const defs = sv("defs");
+      const pat = sv("pattern", { id: uid + "p", width: 20, height: 20, patternUnits: "userSpaceOnUse" });
+      pat.append(sv("path", { d: "M20 0H0V20", fill: "none", stroke: "#173452", "stroke-width": 0.6 }));
+      const flt = sv("filter", { id: uid + "f", x: "-20%", y: "-20%", width: "140%", height: "140%" });
+      flt.append(sv("feGaussianBlur", { stdDeviation: 2.4, result: "b" }));
+      const mg = sv("feMerge"); mg.append(sv("feMergeNode", { in: "b" }), sv("feMergeNode", { in: "SourceGraphic" })); flt.append(mg);
+      defs.append(pat, flt); svg.append(defs, sv("rect", { width: 1200, height: 640, fill: `url(#${uid}p)` }));
+      const lines = sv("g"); const texts = sv("g"); const pens = sv("g", { filter: `url(#${uid}f)` });
+      svg.append(lines, texts, pens);
+      let k = 0;
+      const P = (d, cls = "") => { const p = sv("path", { d, pathLength: 1, class: "dr " + cls }); p.style.animationDelay = (0.014 * k++).toFixed(3) + "s"; lines.append(p); return d; };
+      const T = (x, y, t, cls = "", anchor = "start") => { const e = sv("text", { x, y, class: "tx " + cls, "text-anchor": anchor }); e.textContent = t; e.style.animationDelay = (1.2 + 0.006 * k++).toFixed(3) + "s"; texts.append(e); };
+      const pen = (d, c, dur) => { const p = sv("path", { d, pathLength: 1, class: "pen " + c }); p.style.animationDuration = dur + "s"; pens.append(p); };
+      const R = (x, y, w, h) => `M${x} ${y}H${x + w}V${y + h}H${x}Z`;
+      const C = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
+      const corta = (t, m) => (t.length > m ? t.slice(0, m - 1) + "…" : t).toUpperCase();
+      const engrane = (cx, cy, ro, ri, z) => { let d = ""; for (let i = 0; i < z; i++) { const a0 = (2 * Math.PI * i) / z; const a = [0, 0.18, 0.5, 0.68].map((f) => a0 + (f * 2 * Math.PI) / z); const pt = (r, t) => `${(cx + r * Math.cos(t)).toFixed(1)} ${(cy + r * Math.sin(t)).toFixed(1)}`; d += `${i ? "L" : "M"}${pt(ri, a[0])}L${pt(ro, a[1])}L${pt(ro, a[2])}L${pt(ri, a[3])}`; } return d + "Z"; };
+
+      /* Vista principal: carcasa con un compartimento por agente y eje del flujo */
+      const x0 = 80, x1 = 640, y0 = 140, y1 = 280, w = (x1 - x0) / n;
+      const carcasa = P(`M${x0} ${y0 + 18}Q${x0} ${y0} ${x0 + 18} ${y0}H${x1 - 18}Q${x1} ${y0} ${x1} ${y0 + 18}V${y1 - 18}Q${x1} ${y1} ${x1 - 18} ${y1}H${x0 + 18}Q${x0} ${y1} ${x0} ${y1 - 18}Z`);
+      const eje = P(`M40 200H${x0}M${x1} 200H730V220H${x1}M${x0} 220H40V200`);
+      P(`M30 210H740`, "axis");
+      for (let i = 0; i < n; i++) {
+        const xi = x0 + i * w;
+        if (i) P(`M${xi} ${y0}V${y1}`);
+        P(R(xi + 10, 158, w - 20, 104));
+        P(R(xi + w / 2 - 16, 170, 10, 80)); P(R(xi + w / 2 + 6, 182, 10, 56));
+        P(R(xi + w / 2 - 14, y0 - 12, 28, 12));
+        T(xi + w / 2, y1 + 18, "AG-" + String(i + 1).padStart(2, "0"), "b", "middle");
+        T(xi + w / 2, y1 + 30, corta(v.ag[i][0], 14), "", "middle");
+      }
+      P(`M${x0} 108V122M${x1} 108V122M${x0} 115H${x1}M${x0} 115l8 -3v6zM${x1} 115l-8 -3v6z`);
+      T((x0 + x1) / 2, 106, `FLUJO · ${n} AGENTES · ${corta(v.nombre, 28)}`, "b", "middle");
+      T(40, 340, "ENTRADA: " + corta(v.ag[0][2], 34), "s");
+      T(740, 340, "SALIDA: " + corta(v.ag[n - 1][3], 34), "s", "end");
+      P(`M60 128V300M60 128h10M60 300h10`); T(52, 124, "A", "b"); P(`M720 128V300M720 128h-10M720 300h-10`); T(724, 124, "A", "b");
+      T(x0, 92, `VISTA FRONTAL · ${corta(v.cat, 40)}`, "h");
+
+      /* Sección A-A: cadena de control */
+      const pasos = [["ENTRADA", 26], [`${n} AGENTES`, 46], ["VALIDACIÓN", 38], ["APROBACIÓN HUMANA", 32], ["AUDITORÍA", 22]];
+      const sy = 455; const anchos = [70, 170, 110, 120, 80]; const xs = [80]; anchos.forEach((a) => xs.push(xs[xs.length - 1] + a));
+      let perfil = `M${xs[0]} ${sy - pasos[0][1]}`;
+      pasos.forEach(([lab, h], i) => { perfil += `V${sy - h}H${xs[i + 1]}`; T(xs[i] + anchos[i] / 2, sy + 62, lab, "s", "middle"); });
+      for (let i = pasos.length - 1; i >= 0; i--) perfil += `V${sy + pasos[i][1]}H${xs[i]}`;
+      const seccion = P(perfil + "Z"); const sx = xs[xs.length - 1];
+      P(`M70 ${sy}H${sx + 14}`, "axis");
+      for (let x = 92; x < sx; x += 14) P(`M${x} ${sy - 4}l6 8`, "hatch");
+      T(80, 392, "SECCIÓN A-A · CADENA DE CONTROL", "h");
+
+      /* Detalle B: coordinador maestro */
+      const z = Math.max(24, n * 6); const gx = 900, gy = 215;
+      const dientes = P(engrane(gx, gy, 122, 108, z));
+      P(C(gx, gy, 92)); P(C(gx, gy, 58)); P(C(gx, gy, 22)); P(`M${gx - 10} ${gy - 22}h20v-8h-20z`);
+      for (let i = 0; i < n; i++) { const a = (2 * Math.PI * i) / n - Math.PI / 2; P(C(gx + 75 * Math.cos(a), gy + 75 * Math.sin(a), 10)); P(`M${gx + 22 * Math.cos(a)} ${gy + 22 * Math.sin(a)}L${gx + 58 * Math.cos(a)} ${gy + 58 * Math.sin(a)}`); }
+      P(`M${gx - 140} ${gy}H${gx + 140}M${gx} ${gy - 140}V${gy + 140}`, "axis");
+      T(gx, 66, `DETALLE B · COORDINADOR MAESTRO · Z = ${z}`, "h", "middle");
+      T(gx + 128, gy - 96, `Ø ${n} AGENTES`, "s");
+
+      /* Detalle C: validador · Detalle D: expediente */
+      const vx = 700, vy = 470;
+      const val = P(engrane(vx, vy, 56, 47, 20)); P(C(vx, vy, 30)); P(C(vx, vy, 10));
+      T(vx, 395, "DETALLE C · VALIDADOR", "h", "middle"); T(vx, 548, corta(v.validador, 34), "s", "middle");
+      const docs = n + 1; const cols = Math.ceil(docs / 2); const bx = 790, by = 430, bw = 170, bh = 86;
+      const caja = P(R(bx, by, bw, bh));
+      for (let i = 0; i < docs; i++) { const c = i % cols, r = Math.floor(i / cols); const cw = (bw - 16) / cols; P(R(bx + 8 + c * cw + 3, by + 10 + r * 36, cw - 6, 28)); }
+      T(bx + bw / 2, 420, `DETALLE D · EXPEDIENTE · ${docs} DOCS`, "h", "middle"); T(bx + bw / 2, 548, "✓ ADJUNTO AL EXPEDIENTE", "s", "middle");
+
+      /* Rótulo */
+      const tx = 980, ty = 370, tw = 190; const filas = [["PROYECTO", "PAY MEX × KIILONOVA"], ["VENTURE", `${v.id} · ${v.nombre}`], ["CAPA", v.capa], ["COMPRADOR", v.comprador], ["UNIDAD", v.unidad], ["ESTADO", "PROTOTIPO · DEMO"], ["ESCALA", "N4 · ILUSTRATIVO"], ["HOJA", "2 DE 2"], ["DIBUJÓ / REVISÓ", "KIILONOVA / PAY MEX"]];
+      P(R(tx, ty, tw, filas.length * 26));
+      filas.forEach(([a, b], i) => { if (i) P(`M${tx} ${ty + i * 26}H${tx + tw}`); T(tx + 6, ty + i * 26 + 10, a, "k"); T(tx + 6, ty + i * 26 + 21, corta(b, 30), "s"); });
+      T(80, 548, "NOTAS:", "h");
+      ["1. DIBUJO ILUSTRATIVO CON DATOS SINTÉTICOS (DEMO); NO ES UN PLANO DE PRODUCCIÓN.", "2. CADA AGENTE DECLARA ENTRADA, SALIDA Y PERMISO; NINGUNO ACTÚA FUERA DE ELLOS.", `3. NINGUNA ACCIÓN SE EJECUTA SIN APROBACIÓN HUMANA: ${corta(v.gate, 46)}.`, "4. CADA PASO QUEDA EN BITÁCORA DE AUDITORÍA DESCARGABLE."]
+        .forEach((t, i) => T(80, 566 + i * 14, t, "s"));
+
+      /* Trazos de luz que recorren el dibujo */
+      pen(carcasa, "c0", 3.4); pen(eje, "c1", 2.6); pen(seccion, "c2", 3.8); pen(dientes, "c3", 4.6); pen(val, "c0", 3.1); pen(caja, "c1", 2.9);
+
+      const coords = el("span", { class: "mono" }, "X 0000 · Y 0000");
+      svg.addEventListener("pointermove", (e) => { const b = svg.getBoundingClientRect(); const x = Math.round(((e.clientX - b.left) / b.width) * 1200); const y = Math.round(((e.clientY - b.top) / b.height) * 640); coords.textContent = `X ${String(x).padStart(4, "0")} · Y ${String(y).padStart(4, "0")}`; });
+      const go = () => { svg.classList.remove("go"); void svg.getBoundingClientRect(); svg.classList.add("go"); };
+      if (this.reduced || typeof IntersectionObserver === "undefined") svg.classList.add("go");
+      else { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { go(); io.disconnect(); } }, { threshold: 0.2 }); io.observe(svg); }
+      const herramientas = ["Línea", "Polilínea", "Círculo", "Arco", "Recortar", "Cota", "Capa", "Bloque"];
+      const ribbon = el("div", { class: "cadbar" },
+        el("div", { class: "cadtabs" }, ...["Inicio", "Insertar", "Anotar", "Vista", "Salida"].map((t, i) => el("span", { class: i ? "" : "on" }, t)),
+          el("span", { class: "cadfile mono" }, `PAYMEX_${v.id}_${v.key}.dwg — Plano de arquitectura N4`)),
+        el("div", { class: "cadtools" }, ...herramientas.map((t) => el("span", { class: "tool", title: t }, el("i"), t)),
+          el("span", { class: "layer mono" }, "● CAPA: " + v.capa), el("button", { type: "button", class: "btn sm", "data-a": "redraw" }, "↻ Redibujar")));
+      this.redraw = go;
+      return el("section", { class: "plano", "aria-label": "Hoja 2: plano de arquitectura" },
+        el("div", { class: "planohead" }, el("span", { class: "k" }, "Hoja 2"), el("h2", {}, `Plano de arquitectura de ${v.nombre}`),
+          el("p", { class: "note" }, "Cómo está construida la venture: flujo de agentes, coordinador maestro, validador, expediente y cadena de control. Dibujo técnico ilustrativo generado con los datos de esta venture (DEMO).")),
+        el("div", { class: "cadwrap" }, ribbon, svg,
+          el("div", { class: "cadstatus mono" }, el("span", {}, "MODELO · HOJA 2"), coords, el("span", {}, "ORTO · REFNT · REJILLA"), el("span", {}, "ESCALA N4"))),
+        this.orquestacion());
+    }
+
+    /* Orquestación literal de esta venture: qué contexto recibe y qué entrega cada pieza. */
+    orquestacion() {
+      const v = this.v; const n = v.ag.length; const code = (i) => "AG-" + String(i + 1).padStart(2, "0");
+      const filas = [["ORQ", "Coordinador maestro", "Planifica el flujo y activa a cada agente en orden", `Solicitud del usuario en ${v.phone.app}`, "Plan de ejecución", "Solo coordina", code(0)]];
+      v.ag.forEach((a, i) => filas.push([code(i), a[0], a[1], a[2], a[3], a[4], i < n - 1 ? code(i + 1) : "VAL"]));
+      filas.push(["VAL", "Validador independiente", v.validador, `Salidas de ${code(0)} a ${code(n - 1)}`, "Aprobado o devuelto al agente", "Lectura", "HUM"]);
+      filas.push(["HUM", "Aprobación humana", v.gate, "Resultado validado", "Decisión registrada", "Solo una persona autoriza", "LOG"]);
+      filas.push(["LOG", "Auditoría", "Registra cada paso con hora", "Eventos de todas las piezas", "Bitácora descargable", "Escritura en bitácora", "—"]);
+      const pasos = [`1. El coordinador maestro recibe la solicitud en ${v.phone.app} y arma el plan para ${n} agentes.`];
+      v.ag.forEach((a, i) => pasos.push(`${i + 2}. ${code(i)} ${a[0]} recibe ${lcFirst(a[2])}, ${lcFirst(a[1])} y entrega: ${a[3]}. Permiso: ${lcFirst(a[4])}.`));
+      pasos.push(`${n + 2}. El validador independiente revisa todas las salidas: ${lcFirst(v.validador)}.`);
+      pasos.push(`${n + 3}. Una persona decide: ${lcFirst(v.gate)}. Sin esa aprobación no se ejecuta nada.`);
+      pasos.push(`${n + 4}. Auditoría deja el rastro completo y el teléfono muestra el resultado: ${v.phone.final}`);
+      return el("div", { class: "bom" },
+        el("h3", {}, "Lista de piezas · orquestación literal de " + v.nombre),
+        el("p", { class: "note" }, "Cada pieza solo ve el contexto que recibe y solo entrega lo que declara; todo con datos sintéticos (DEMO)."),
+        table(["Pieza", "Agente", "Qué hace", "Contexto que recibe", "Qué entrega", "Permiso", "Pasa a"], filas),
+        el("h3", {}, "Orquestación, paso a paso"),
+        el("ol", { class: "pasos" }, ...pasos.map((p) => el("li", {}, p.replace(/^\d+\. /, "")))));
     }
 
     download() {
